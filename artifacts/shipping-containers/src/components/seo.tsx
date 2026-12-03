@@ -11,7 +11,7 @@ const ROUTE_SEO: Record<string, { title: string; description: string; robots?: s
   },
   "/containers": {
     title: "Shipping Containers for Sale & Rent | Built Box",
-    description: "Browse new, used, high-cube, refrigerated, side-door, heated, and capsule shipping containers with transparent pricing and nationwide delivery.",
+    description: "Browse new, used, high-cube, refrigerated, side-door, heated, and capsule shipping containers. Request a delivery quote for your location.",
   },
   "/gensets": {
     title: "Reefer Container Gensets for Sale | Built Box",
@@ -23,7 +23,7 @@ const ROUTE_SEO: Record<string, { title: string; description: string; robots?: s
   },
   "/availability": {
     title: "Shipping Container Availability Near You | Built Box",
-    description: "Check shipping container inventory across our depot network, compare local stock, and request fast delivery from a location near your project.",
+    description: "Request current shipping container stock confirmation and an address-specific delivery estimate for your project.",
   },
   "/resources": {
     title: "Shipping Container Guides & Resources | Built Box",
@@ -32,6 +32,22 @@ const ROUTE_SEO: Record<string, { title: string; description: string; robots?: s
   "/contact": {
     title: "Contact Built Box Containers | Sales & Rentals",
     description: "Contact Built Box Containers for container sales, rentals, modifications, delivery questions, and custom project support.",
+  },
+  "/privacy-policy": {
+    title: "Privacy Policy | Built Box Containers",
+    description: "Read how Built Box Containers collects, uses, and protects information submitted through its website and quote forms.",
+  },
+  "/terms-and-conditions": {
+    title: "Terms & Conditions | Built Box Containers",
+    description: "Review the website, quote, pricing, product, and order terms for Built Box Containers.",
+  },
+  "/shipping-delivery": {
+    title: "Shipping & Delivery Policy | Built Box Containers",
+    description: "Learn how Built Box Containers confirms delivery charges, schedules, site access, and container placement.",
+  },
+  "/refund-cancellation": {
+    title: "Refund & Cancellation Policy | Built Box Containers",
+    description: "Learn how to request an order cancellation, return, or refund from Built Box Containers.",
   },
   "/quote": {
     title: "Shipping Container Quote Calculator | Built Box",
@@ -60,7 +76,7 @@ export function Seo() {
     const path = location === "/" ? "/" : location.replace(/\/+$/, "");
     const seo = ROUTE_SEO[path] ?? {
       title: "Built Box Containers | Shipping Container Solutions",
-      description: "Shipping container sales, rentals, modifications, reefer equipment, and nationwide delivery from Built Box Containers.",
+      description: "Shipping container sales, rentals, modifications, reefer equipment, and delivery quote support from Built Box Containers.",
       robots: "noindex, follow",
     };
     const canonicalUrl = `${SITE_URL}${path === "/" ? "" : path}`;

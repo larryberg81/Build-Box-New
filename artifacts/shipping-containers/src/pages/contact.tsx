@@ -169,7 +169,7 @@ export default function Contact() {
         toast({ title: "Send failed", description: result.error ?? "Please try again or email us directly.", variant: "destructive" });
       }
     } catch {
-      toast({ title: "Network error", description: "Please email info@builtboxcontainer.com", variant: "destructive" });
+      toast({ title: "Network error", description: "Please try again later or use the contact form again", variant: "destructive" });
     } finally {
       setLoading(false);
     }
@@ -227,7 +227,7 @@ export default function Contact() {
                 {params.get("configuration") ? <> with <strong className="text-foreground">{params.get("configuration")}</strong></> : ""}.
               </p>
               <p className="text-muted-foreground text-sm mb-8">
-                A Built Box Containers specialist will reach out within 24 hours with your formal quote.
+                Our team will review your request and follow up with the formal quote details.
               </p>
               <a href="/" className="inline-flex h-12 items-center gap-2 bg-primary px-8 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-all uppercase tracking-wider">
                 Back to Home <ArrowRight className="h-4 w-4" />
@@ -244,14 +244,14 @@ export default function Contact() {
                     Confirm Your Quote
                   </h1>
                   <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
-                    Your selection is saved below. Just fill in your contact details and we'll send a formal quote to your inbox within 24 hours.
+                    Your selection is saved below. Just fill in your contact details and we'll send a formal quote details after reviewing your request.
                   </p>
                 </div>
 
                 <OrderSummary p={params} />
 
                 <div className="space-y-2 text-xs text-muted-foreground">
-                  {["No commitment required", "Response within 24 hours", "Nationwide delivery available"].map(t => (
+                  {["No commitment required", "Stock confirmed before order", "Delivery terms confirmed for your address"].map(t => (
                     <div key={t} className="flex items-center gap-2">
                       <Check className="h-3 w-3 text-primary flex-shrink-0" /> {t}
                     </div>
@@ -351,21 +351,16 @@ export default function Contact() {
             <p className="text-lg text-muted-foreground mb-10">
               Need a standard container or a custom modification? Tell us what you're building and we'll get back to you with pricing and availability.
             </p>
-            <div className="space-y-6">
-              <div>
-                <h3 className="font-display font-bold uppercase tracking-widest text-sm mb-2 text-primary">Headquarters</h3>
-                <p className="text-muted-foreground">100 Industrial Parkway<br />Detroit, MI 48209</p>
-              </div>
-              <div>
-                <h3 className="font-display font-bold uppercase tracking-widest text-sm mb-2 text-primary">Contact</h3>
-                <p className="text-muted-foreground">1-800-BUILT-BOX<br />info@builtboxcontainer.com</p>
-              </div>
+            <div className="border-l-2 border-primary pl-4">
+              <p className="text-sm text-muted-foreground">
+                Send your request using the form. We'll confirm product availability, pricing, and delivery details in our response.
+              </p>
             </div>
           </div>
 
           <div className="bg-card p-8 border border-border shadow-lg">
             <form onSubmit={handleContactSubmit} className="space-y-6">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="firstName">First Name</Label>
                   <Input id="firstName" name="firstName" required className="bg-background" />

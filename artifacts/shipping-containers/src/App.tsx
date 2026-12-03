@@ -12,6 +12,11 @@ import Projects from "@/pages/projects";
 import Availability from "@/pages/availability";
 import Resources from "@/pages/resources";
 import Gensets from "@/pages/gensets";
+import PrivacyPolicy from "@/pages/privacy-policy";
+import TermsAndConditions from "@/pages/terms-and-conditions";
+import ShippingDelivery from "@/pages/shipping-delivery";
+import RefundCancellation from "@/pages/refund-cancellation";
+
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Seo } from "@/components/seo";
@@ -42,6 +47,11 @@ function Router() {
           <Route path="/availability" component={Availability} />
           <Route path="/resources" component={Resources} />
           <Route path="/gensets" component={Gensets} />
+          <Route path="/privacy-policy" component={PrivacyPolicy} />
+          <Route path="/terms-and-conditions" component={TermsAndConditions} />
+          <Route path="/shipping-delivery" component={ShippingDelivery} />
+          <Route path="/refund-cancellation" component={RefundCancellation} />
+
           <Route component={NotFound} />
         </Switch>
       </main>

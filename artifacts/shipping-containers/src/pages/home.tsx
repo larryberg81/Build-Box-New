@@ -40,25 +40,11 @@ export default function Home() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/containers" className="inline-flex h-12 items-center justify-center bg-primary px-8 text-base font-bold text-primary-foreground hover:bg-primary/90 transition-all uppercase tracking-wider">
-              View Inventory
+              Browse Containers
             </Link>
             <Link href="/quote" className="inline-flex h-12 items-center justify-center border-2 border-border bg-background/50 backdrop-blur-sm px-8 text-base font-bold text-foreground hover:bg-secondary transition-all uppercase tracking-wider">
               Get a Quote
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Trust Banner */}
-      <section className="border-y border-border bg-card py-8">
-        <div className="container mx-auto px-4 md:px-8">
-          <p className="text-center text-sm font-semibold tracking-widest text-muted-foreground uppercase mb-6">Trusted by industry leaders</p>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-50 grayscale">
-            {/* Mock logos */}
-            <div className="font-display font-bold text-xl uppercase tracking-widest">Turner Const.</div>
-            <div className="font-display font-bold text-xl uppercase tracking-widest">Apex Dev</div>
-            <div className="font-display font-bold text-xl uppercase tracking-widest">BuildCo</div>
-            <div className="font-display font-bold text-xl uppercase tracking-widest">Struktur</div>
           </div>
         </div>
       </section>
@@ -74,18 +60,18 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="p-8 border border-border bg-card hover:border-primary/50 transition-colors">
               <Shield className="h-10 w-10 text-primary mb-6" />
-              <h3 className="text-xl font-display font-bold uppercase mb-3">Indestructible</h3>
-              <p className="text-muted-foreground">Made from corten steel. Wind, water, and rodent tight. Built to withstand the harshest environments on earth.</p>
+              <h3 className="text-xl font-display font-bold uppercase mb-3">Durable Steel Construction</h3>
+              <p className="text-muted-foreground">Shipping containers are designed for demanding transport and storage applications. Condition, weather-tightness, and suitability vary by unit; ask us to confirm.</p>
             </div>
             <div className="p-8 border border-border bg-card hover:border-primary/50 transition-colors">
               <Wrench className="h-10 w-10 text-primary mb-6" />
-              <h3 className="text-xl font-display font-bold uppercase mb-3">Fully Custom</h3>
-              <p className="text-muted-foreground">Need doors, windows, HVAC, or electrical? Our fabrication team modifies containers to your exact specs.</p>
+              <h3 className="text-xl font-display font-bold uppercase mb-3">Modification Options</h3>
+              <p className="text-muted-foreground">Ask about doors, windows, HVAC, electrical packages, insulation, and other available modifications. Scope and pricing are confirmed per project.</p>
             </div>
             <div className="p-8 border border-border bg-card hover:border-primary/50 transition-colors">
               <Zap className="h-10 w-10 text-primary mb-6" />
-              <h3 className="text-xl font-display font-bold uppercase mb-3">Rapid Deploy</h3>
-              <p className="text-muted-foreground">Delivered directly to your site. No complex foundations, no long construction times. Drop and go.</p>
+              <h3 className="text-xl font-display font-bold uppercase mb-3">Delivery Planning</h3>
+              <p className="text-muted-foreground">Delivery is arranged around your ZIP or postal code, site access, ground conditions, and equipment requirements. Final timing and placement are confirmed in your quote.</p>
             </div>
           </div>
         </div>
@@ -155,7 +141,7 @@ export default function Home() {
                 Undermount Gensets
               </h2>
               <p className="text-muted-foreground text-lg mb-6">
-                Keep your reefer running anywhere. We stock and rent diesel and hybrid generator sets from the world's top brands — pre-mounted and tested before delivery.
+                Explore diesel and hybrid generator set options for reefer containers. Availability, compatibility, and fitment are confirmed for each order.
               </p>
               <div className="flex flex-wrap gap-2 mb-8">
                 {["Thermo King", "Carrier Transicold", "Genmark", "ReeGen"].map(b => (

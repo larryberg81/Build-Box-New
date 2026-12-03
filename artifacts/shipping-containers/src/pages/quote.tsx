@@ -29,8 +29,8 @@ const CONFIGURATION_OPTIONS: Record<string, { id: string; label: string }[]> =
       ]),
   );
 
-// Delivery fee: 10ft = $380, everything else = $580
-const DELIVERY_FEE = (sizeGroup: string) => sizeGroup === "10" ? 380 : 580;
+// Delivery is not priced until the full delivery address is reviewed.
+const DELIVERY_FEE = (_sizeGroup: string) => 0;
 
 const CONDITION_COLORS: Record<string, string> = {
   Used:     "bg-muted text-muted-foreground",
@@ -69,19 +69,16 @@ const RENTAL_DURATIONS = [
   { id: "12mo", label: "12 Months", months: 12, discount: 0.15 },
 ];
 
-// ── Delivery timeline ────────────────────────────────────────────────────────
-const DEPOT_STATES = new Set(["WA","CA","AZ","CO","TX","IL","GA","NY","FL"]);
-const NEAR_STATES  = new Set([
-  "OR","ID","NV","MT","UT","NM","KS","OK","MO","LA","MS","AL","TN","NC","SC",
-  "VA","MD","PA","NJ","CT","MA","RI","IN","OH","MI","WI","MN","IA","NE","SD","ND","KY","WV","DE",
-]);
-
+// ── Delivery timing is confirmed individually from the full address ──────────
 function getDelivery(state: string, market: "US" | "CA") {
-  if (!state)                     return { days: market === "CA" ? "7 – 14 business days" : "3 – 5 business days", label: `Select a ${market === "CA" ? "province" : "state"} to see your estimated window`, color: "text-muted-foreground" };
-  if (market === "CA")            return { days: "7 – 14 business days", label: "Cross-border delivery — final timing confirmed with your quote", color: "text-amber-400" };
-  if (DEPOT_STATES.has(state))    return { days: "72 hours (3 days)",   label: "Depot in your state — fastest delivery",       color: "text-emerald-400" };
-  if (NEAR_STATES.has(state))     return { days: "4 – 5 business days", label: "Regional delivery from nearest depot",          color: "text-amber-400"   };
-  return                                 { days: "5 business days",     label: "Long-haul delivery from nearest depot",         color: "text-muted-foreground" };
+  const locationLabel = market === "CA" ? "province and postal code" : "state and ZIP code";
+  return {
+    days: state ? "Confirmed with your quote" : "Address required",
+    label: state
+      ? `Delivery availability and timing will be confirmed using your ${locationLabel} and full street address.`
+      : `Select your ${locationLabel} to request a delivery estimate.`,
+    color: "text-amber-400",
+  };
 }
 
 const US_STATES: [string, string][] = [
@@ -152,7 +149,7 @@ function InquiryWidget({
         address: form.address,
         container: configuredContainerLabel,
         mode,
-        estimate: `${formatMoney(totalPrice)} ${currency} (incl. delivery)`,
+        estimate: `${formatMoney(totalPrice)} ${currency} (delivery quoted separately)`,
         country: market === "CA" ? "Canada" : "United States",
         delivery_city: deliveryCity.trim(),
         delivery_state: deliveryState || "Not specified",
@@ -171,7 +168,7 @@ function InquiryWidget({
         alert("Submission failed — please try again or email us directly.");
       }
     } catch {
-      alert("Network error — please email us at info@builtboxcontainer.com");
+      alert("Network error — please try again later.");
     } finally {
       setLoading(false);
     }
@@ -181,7 +178,7 @@ function InquiryWidget({
     deliveryCity || deliveryState
       ? ` — delivery to ${[deliveryCity, deliveryState].filter(Boolean).join(", ")}${deliveryZip ? ` ${deliveryZip}` : ""}`
       : ""
-  }. My estimated total is ${formatMoney(totalPrice)} ${currency}. Please send me a formal quote.`;
+  }. My estimated subtotal is ${formatMoney(totalPrice)} ${currency}, excluding delivery. Please send me a formal quote.`;
 
   return (
     <>
@@ -200,7 +197,7 @@ function InquiryWidget({
         <div className="fixed bottom-20 left-4 md:left-6 z-50 w-80 max-w-[calc(100vw-2rem)] bg-card border border-border shadow-2xl overflow-hidden">
           <div className="bg-primary px-5 py-4">
             <p className="text-primary-foreground font-display font-bold uppercase tracking-tight text-base">Quick Inquiry</p>
-            <p className="text-primary-foreground/70 text-xs mt-0.5">We respond within 24 hours</p>
+            <p className="text-primary-foreground/70 text-xs mt-0.5">We'll review your request and follow up</p>
           </div>
 
           {submitted ? (
@@ -371,9 +368,9 @@ export default function Quote() {
           mode,
           mods: modifications.length ? modifications.join(", ") : "None",
           genset: genset.id !== "gs-none" ? genset.label : "None",
-          total: emailMoney(estimate.total),
+          estimate_subtotal_excluding_delivery: emailMoney(estimate.total),
           base_price: emailMoney(estimate.base),
-          delivery_fee: emailMoney(estimate.delivery),
+          delivery_fee: "Quoted separately after address review",
           ...(estimate.monthly !== null
             ? {
                 monthly: `${emailMoney(estimate.monthly)}/mo`,
@@ -390,7 +387,7 @@ export default function Quote() {
       });
       const result = await response.json();
       if (!response.ok || !result.success) {
-        setQuoteError(result.error ?? "Please try again or email us directly.");
+        setQuoteError(result.error ?? "Please try again or use the Contact page.");
         return;
       }
       setQuoteSubmitted(true);
@@ -444,7 +441,7 @@ export default function Quote() {
     if (mode === "purchase") {
       return { ...calculated, mods: calculated.modifications, gensetLabel: genset.label, label: "Estimated Purchase Price" };
     } else {
-      return { ...calculated, mods: calculated.modifications, gensetLabel: genset.label, label: "Estimated Rental Total" };
+      return { ...calculated, mods: calculated.modifications, gensetLabel: genset.label, label: "Estimated Rental Subtotal" };
     }
   }, [selectedContainer, mode, selectedDuration, selectedMods, selectedGenset]);
 
@@ -746,7 +743,7 @@ export default function Quote() {
                     <div className="w-full max-w-2xl mx-auto">
                     <button
                       type="button"
-                      onClick={() => setCurrentStep(4)
+                      onClick={() => setCurrentStep(4)}
                       className="mb-4 text-xs font-bold uppercase tracking-wider text-primary hover:underline"
                     >
                       ← Back to options
@@ -758,7 +755,7 @@ export default function Quote() {
                     </div>
                     <h2 className="font-display font-bold uppercase text-lg mb-2">Quote Request Sent</h2>
                     <p className="text-sm text-muted-foreground mb-5">
-                      A specialist will reach out within 24 hours with your formal quote.
+                      Our team will review your request and follow up with the formal quote details.
                     </p>
                     <button
                       type="button"
@@ -921,9 +918,7 @@ export default function Quote() {
                           <p className="text-[10px] text-muted-foreground mt-1">
                             {selectedState ? delivery.label : `Select a ${market === "CA" ? "province" : "state"} to see your estimated delivery window`}
                           </p>
-                          <p className="text-[10px] text-muted-foreground mt-2">
-                            Delivery fee included: <span className="font-bold text-primary">{formatMoney(deliveryFee)} {currency}</span>
-                          </p>
+                          <p className="text-[10px] text-muted-foreground mt-2">Delivery is quoted separately after ZIP/postal code and address review.</p>
                         </div>
                       </div>
                       <p className="text-[10px] text-muted-foreground">Minimum lead time is 3 business days. Remote locations may require additional scheduling.</p>
@@ -955,7 +950,7 @@ export default function Quote() {
                     </button>
 
                     <div className="pt-3 border-t border-border space-y-1.5">
-                      {["No commitment required", "Response within 24 hours", "Nationwide delivery available"].map(text => (
+                      {["No commitment required", "Stock confirmed before order", "Delivery terms confirmed for your address"].map(text => (
                         <div key={text} className="flex items-center gap-2 text-xs text-muted-foreground">
                           <Check className="h-3 w-3 text-primary flex-shrink-0" /> {text}
                         </div>
@@ -994,10 +989,10 @@ export default function Quote() {
                 <div className="mb-2">
                   <p className="text-5xl font-display font-bold text-foreground">{formatMoney(estimate.total)}</p>
                   {estimate.monthly !== null && (
-                    <p className="text-muted-foreground text-sm mt-1">{formatMoney(estimate.monthly)}/mo × {estimate.months} mo + {formatMoney(estimate.delivery)} delivery</p>
+                    <p className="text-muted-foreground text-sm mt-1">{formatMoney(estimate.monthly)}/mo × {estimate.months} mo; delivery quoted separately</p>
                   )}
                 </div>
-                <p className="text-xs text-primary font-semibold mb-6">Includes {formatMoney(estimate.delivery)} delivery fee · {currency}</p>
+                <p className="text-xs text-amber-400 font-semibold mb-6">Delivery is not included. Final delivery pricing is confirmed after address review.</p>
 
                 <button
                   type="button"
@@ -1043,10 +1038,10 @@ export default function Quote() {
                       <span className="text-muted-foreground flex items-center gap-1.5">
                         <Truck className="h-3 w-3" /> Delivery fee
                       </span>
-                      <span className="font-bold">{formatMoney(estimate.delivery)}</span>
+                      <span className="font-bold text-amber-400">Quoted separately</span>
                     </div>
                     <div className="flex justify-between px-4 py-2.5 font-bold bg-card">
-                      <span>All-in total</span>
+                      <span>Subtotal (delivery excluded)</span>
                       <span>{formatMoney(estimate.total)}</span>
                     </div>
                   </div>
