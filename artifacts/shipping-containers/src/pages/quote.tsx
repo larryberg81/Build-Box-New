@@ -729,6 +729,7 @@ export default function Quote() {
                     else if (currentStep === 3) setCurrentStep(4);
                     else setCurrentStep(5);
                   }}
+                  disabled={(currentStep === 3 && wantsModifications === null) || (currentStep === 4 && (wantsGenset === null || (wantsGenset && selectedGenset === "gs-none")))}
                   className="h-11 px-7 bg-primary text-primary-foreground text-sm font-bold uppercase tracking-wider hover:bg-primary/90 transition-colors"
                 >
                   Continue
