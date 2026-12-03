@@ -11,7 +11,7 @@ const ROUTE_SEO: Record<string, { title: string; description: string; robots?: s
   },
   "/containers": {
     title: "Shipping Containers for Sale & Rent | Built Box",
-    description: "Browse new, used, high-cube, refrigerated, side-door, heated, and capsule shipping containers with transparent pricing and nationwide delivery.",
+    description: "Browse new, used, high-cube, refrigerated, side-door, heated, and capsule shipping containers. Request a delivery quote for your location.",
   },
   "/gensets": {
     title: "Reefer Container Gensets for Sale | Built Box",
@@ -60,7 +60,7 @@ export function Seo() {
     const path = location === "/" ? "/" : location.replace(/\/+$/, "");
     const seo = ROUTE_SEO[path] ?? {
       title: "Built Box Containers | Shipping Container Solutions",
-      description: "Shipping container sales, rentals, modifications, reefer equipment, and nationwide delivery from Built Box Containers.",
+      description: "Shipping container sales, rentals, modifications, reefer equipment, and delivery quote support from Built Box Containers.",
       robots: "noindex, follow",
     };
     const canonicalUrl = `${SITE_URL}${path === "/" ? "" : path}`;
