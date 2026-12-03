@@ -169,7 +169,7 @@ export default function Contact() {
         toast({ title: "Send failed", description: result.error ?? "Please try again or email us directly.", variant: "destructive" });
       }
     } catch {
-      toast({ title: "Network error", description: "Please email info@builtboxcontainer.com", variant: "destructive" });
+      toast({ title: "Network error", description: "Please try again later or use the contact form again", variant: "destructive" });
     } finally {
       setLoading(false);
     }
@@ -351,15 +351,10 @@ export default function Contact() {
             <p className="text-lg text-muted-foreground mb-10">
               Need a standard container or a custom modification? Tell us what you're building and we'll get back to you with pricing and availability.
             </p>
-            <div className="space-y-6">
-              <div>
-                <h3 className="font-display font-bold uppercase tracking-widest text-sm mb-2 text-primary">Headquarters</h3>
-                <p className="text-muted-foreground">100 Industrial Parkway<br />Detroit, MI 48209</p>
-              </div>
-              <div>
-                <h3 className="font-display font-bold uppercase tracking-widest text-sm mb-2 text-primary">Contact</h3>
-                <p className="text-muted-foreground">1-800-BUILT-BOX<br />info@builtboxcontainer.com</p>
-              </div>
+            <div className="border-l-2 border-primary pl-4">
+              <p className="text-sm text-muted-foreground">
+                Send your request using the form. We'll confirm product availability, pricing, and delivery details in our response.
+              </p>
             </div>
           </div>
 
