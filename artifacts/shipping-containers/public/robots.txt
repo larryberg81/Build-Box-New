@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /sign-in/
+Disallow: /sign-up/
+Disallow: /quote
 
 Sitemap: https://www.builtboxcontainer.com/sitemap.xml
