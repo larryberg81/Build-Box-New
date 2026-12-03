@@ -60,18 +60,18 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="p-8 border border-border bg-card hover:border-primary/50 transition-colors">
               <Shield className="h-10 w-10 text-primary mb-6" />
-              <h3 className="text-xl font-display font-bold uppercase mb-3">Indestructible</h3>
-              <p className="text-muted-foreground">Made from corten steel. Wind, water, and rodent tight. Built to withstand the harshest environments on earth.</p>
+              <h3 className="text-xl font-display font-bold uppercase mb-3">Durable Steel Construction</h3>
+              <p className="text-muted-foreground">Shipping containers are designed for demanding transport and storage applications. Condition, weather-tightness, and suitability vary by unit; ask us to confirm.</p>
             </div>
             <div className="p-8 border border-border bg-card hover:border-primary/50 transition-colors">
               <Wrench className="h-10 w-10 text-primary mb-6" />
-              <h3 className="text-xl font-display font-bold uppercase mb-3">Fully Custom</h3>
-              <p className="text-muted-foreground">Need doors, windows, HVAC, or electrical? Our fabrication team modifies containers to your exact specs.</p>
+              <h3 className="text-xl font-display font-bold uppercase mb-3">Modification Options</h3>
+              <p className="text-muted-foreground">Ask about doors, windows, HVAC, electrical packages, insulation, and other available modifications. Scope and pricing are confirmed per project.</p>
             </div>
             <div className="p-8 border border-border bg-card hover:border-primary/50 transition-colors">
               <Zap className="h-10 w-10 text-primary mb-6" />
-              <h3 className="text-xl font-display font-bold uppercase mb-3">Rapid Deploy</h3>
-              <p className="text-muted-foreground">Delivered directly to your site. No complex foundations, no long construction times. Drop and go.</p>
+              <h3 className="text-xl font-display font-bold uppercase mb-3">Delivery Planning</h3>
+              <p className="text-muted-foreground">Delivery is arranged around your ZIP or postal code, site access, ground conditions, and equipment requirements. Final timing and placement are confirmed in your quote.</p>
             </div>
           </div>
         </div>
