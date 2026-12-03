@@ -736,91 +736,6 @@ export default function Quote() {
                 </button>
               </div>
             )}
-          </div>
-
-          {/* ── Right: Sticky Quote Request Panel ────────────────────────── */}
-          <div className="lg:sticky lg:top-24">
-            <div className="border-2 border-border bg-card overflow-hidden">
-              <div className="bg-primary px-6 py-4">
-                <p className="text-primary-foreground text-xs font-bold tracking-widest uppercase">{estimate.label}</p>
-              </div>
-
-              <div className="p-6">
-                <div className="mb-5 pb-5 border-b border-border">
-                  <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-1">Selected</p>
-                  <p className="font-display font-bold uppercase text-sm leading-tight">{container.label}</p>
-                  {colorLabel && (
-                    <p className="text-xs text-primary font-semibold uppercase tracking-wider mt-1">Color: {colorLabel}</p>
-                  )}
-                  {configurationLabel && (
-                    <p className="text-xs text-primary font-semibold uppercase tracking-wider mt-1">Configuration: {configurationLabel}</p>
-                  )}
-                  <div className="flex gap-2 mt-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider bg-primary/20 text-primary px-2 py-0.5">{container.size}</span>
-                    <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 ${CONDITION_COLORS[container.condition]}`}>{container.condition}</span>
-                  </div>
-                </div>
-
-                <div className="mb-2">
-                  <p className="text-5xl font-display font-bold text-foreground">{formatMoney(estimate.total)}</p>
-                  {estimate.monthly !== null && (
-                    <p className="text-muted-foreground text-sm mt-1">{formatMoney(estimate.monthly)}/mo × {estimate.months} mo + {formatMoney(estimate.delivery)} delivery</p>
-                  )}
-                </div>
-                <p className="text-xs text-primary font-semibold mb-6">Includes {formatMoney(estimate.delivery)} delivery fee · {currency}</p>
-
-                <button
-                  type="button"
-                  data-testid="toggle-breakdown"
-                  onClick={() => setShowBreakdown(v => !v)}
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4 font-semibold uppercase tracking-wider"
-                >
-                  {showBreakdown ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-                  Price Breakdown
-                </button>
-
-                {showBreakdown && (
-                  <div className="mb-6 border border-border divide-y divide-border text-sm">
-                    <div className="flex justify-between px-4 py-2.5">
-                      <span className="text-muted-foreground">{mode === "purchase" ? "Container" : "Monthly rent"}</span>
-                      <span className="font-bold">{formatMoney(estimate.base)}</span>
-                    </div>
-                    {[...selectedMods].map(id => {
-                      const mod = MODIFICATIONS.find(item => item.id === id)!;
-                      const displayPrice = mode === "rental" ? Math.round(mod.price * 0.08) : mod.price;
-                      return (
-                        <div key={id} className="flex justify-between px-4 py-2.5">
-                          <span className="text-muted-foreground">{mod.label}</span>
-                          <span className="font-bold text-primary">+{formatMoney(displayPrice)}</span>
-                        </div>
-                      );
-                    })}
-                    {estimate.genset > 0 && (
-                      <div className="flex justify-between px-4 py-2.5">
-                        <span className="text-muted-foreground flex items-center gap-1.5">
-                          <Zap className="h-3 w-3 text-primary" /> Genset
-                        </span>
-                        <span className="font-bold text-primary">+{formatMoney(estimate.genset)}</span>
-                      </div>
-                    )}
-                    {mode === "rental" && (
-                      <div className="flex justify-between px-4 py-2.5 bg-primary/5">
-                        <span className="text-muted-foreground">Monthly total</span>
-                        <span className="font-bold">{formatMoney(estimate.monthly!)}</span>
-                      </div>
-                    )}
-                    <div className="flex justify-between px-4 py-2.5">
-                      <span className="text-muted-foreground flex items-center gap-1.5">
-                        <Truck className="h-3 w-3" /> Delivery fee
-                      </span>
-                      <span className="font-bold">{formatMoney(estimate.delivery)}</span>
-                    </div>
-                    <div className="flex justify-between px-4 py-2.5 font-bold bg-card">
-                      <span>All-in total</span>
-                      <span>{formatMoney(estimate.total)}</span>
-                    </div>
-                  </div>
-                )}
 
                 {currentStep < 5 ? (
                   <div className="border-t border-border pt-5 text-sm text-muted-foreground">
@@ -1049,6 +964,93 @@ export default function Quote() {
                 )}
                   </>
                 )}
+          </div>
+
+          {/* ── Right: Sticky Quote Request Panel ────────────────────────── */}
+          <div className="lg:sticky lg:top-24">
+            <div className="border-2 border-border bg-card overflow-hidden">
+              <div className="bg-primary px-6 py-4">
+                <p className="text-primary-foreground text-xs font-bold tracking-widest uppercase">{estimate.label}</p>
+              </div>
+
+              <div className="p-6">
+                <div className="mb-5 pb-5 border-b border-border">
+                  <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-1">Selected</p>
+                  <p className="font-display font-bold uppercase text-sm leading-tight">{container.label}</p>
+                  {colorLabel && (
+                    <p className="text-xs text-primary font-semibold uppercase tracking-wider mt-1">Color: {colorLabel}</p>
+                  )}
+                  {configurationLabel && (
+                    <p className="text-xs text-primary font-semibold uppercase tracking-wider mt-1">Configuration: {configurationLabel}</p>
+                  )}
+                  <div className="flex gap-2 mt-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-primary/20 text-primary px-2 py-0.5">{container.size}</span>
+                    <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 ${CONDITION_COLORS[container.condition]}`}>{container.condition}</span>
+                  </div>
+                </div>
+
+                <div className="mb-2">
+                  <p className="text-5xl font-display font-bold text-foreground">{formatMoney(estimate.total)}</p>
+                  {estimate.monthly !== null && (
+                    <p className="text-muted-foreground text-sm mt-1">{formatMoney(estimate.monthly)}/mo × {estimate.months} mo + {formatMoney(estimate.delivery)} delivery</p>
+                  )}
+                </div>
+                <p className="text-xs text-primary font-semibold mb-6">Includes {formatMoney(estimate.delivery)} delivery fee · {currency}</p>
+
+                <button
+                  type="button"
+                  data-testid="toggle-breakdown"
+                  onClick={() => setShowBreakdown(v => !v)}
+                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4 font-semibold uppercase tracking-wider"
+                >
+                  {showBreakdown ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                  Price Breakdown
+                </button>
+
+                {showBreakdown && (
+                  <div className="mb-6 border border-border divide-y divide-border text-sm">
+                    <div className="flex justify-between px-4 py-2.5">
+                      <span className="text-muted-foreground">{mode === "purchase" ? "Container" : "Monthly rent"}</span>
+                      <span className="font-bold">{formatMoney(estimate.base)}</span>
+                    </div>
+                    {[...selectedMods].map(id => {
+                      const mod = MODIFICATIONS.find(item => item.id === id)!;
+                      const displayPrice = mode === "rental" ? Math.round(mod.price * 0.08) : mod.price;
+                      return (
+                        <div key={id} className="flex justify-between px-4 py-2.5">
+                          <span className="text-muted-foreground">{mod.label}</span>
+                          <span className="font-bold text-primary">+{formatMoney(displayPrice)}</span>
+                        </div>
+                      );
+                    })}
+                    {estimate.genset > 0 && (
+                      <div className="flex justify-between px-4 py-2.5">
+                        <span className="text-muted-foreground flex items-center gap-1.5">
+                          <Zap className="h-3 w-3 text-primary" /> Genset
+                        </span>
+                        <span className="font-bold text-primary">+{formatMoney(estimate.genset)}</span>
+                      </div>
+                    )}
+                    {mode === "rental" && (
+                      <div className="flex justify-between px-4 py-2.5 bg-primary/5">
+                        <span className="text-muted-foreground">Monthly total</span>
+                        <span className="font-bold">{formatMoney(estimate.monthly!)}</span>
+                      </div>
+                    )}
+                    <div className="flex justify-between px-4 py-2.5">
+                      <span className="text-muted-foreground flex items-center gap-1.5">
+                        <Truck className="h-3 w-3" /> Delivery fee
+                      </span>
+                      <span className="font-bold">{formatMoney(estimate.delivery)}</span>
+                    </div>
+                    <div className="flex justify-between px-4 py-2.5 font-bold bg-card">
+                      <span>All-in total</span>
+                      <span>{formatMoney(estimate.total)}</span>
+                    </div>
+                  </div>
+                )}
+
+
               </div>
             </div>
           </div>
