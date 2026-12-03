@@ -368,9 +368,9 @@ export default function Quote() {
           mode,
           mods: modifications.length ? modifications.join(", ") : "None",
           genset: genset.id !== "gs-none" ? genset.label : "None",
-          total: emailMoney(estimate.total),
+          estimate_subtotal_excluding_delivery: emailMoney(estimate.total),
           base_price: emailMoney(estimate.base),
-          delivery_fee: emailMoney(estimate.delivery),
+          delivery_fee: "Quoted separately after address review",
           ...(estimate.monthly !== null
             ? {
                 monthly: `${emailMoney(estimate.monthly)}/mo`,
@@ -387,7 +387,7 @@ export default function Quote() {
       });
       const result = await response.json();
       if (!response.ok || !result.success) {
-        setQuoteError(result.error ?? "Please try again or email us directly.");
+        setQuoteError(result.error ?? "Please try again or use the Contact page.");
         return;
       }
       setQuoteSubmitted(true);
