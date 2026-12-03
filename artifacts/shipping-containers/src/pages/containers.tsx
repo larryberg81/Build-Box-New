@@ -480,6 +480,28 @@ export default function Containers() {
         </div>
       </section>
 
+      {/* Buying guidance for search visitors */}
+      <section className="border-t border-border bg-card py-16">
+        <div className="container mx-auto max-w-7xl px-4 md:px-8">
+          <div className="max-w-3xl">
+            <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">Container Buying Advice</p>
+            <h2 className="mb-5 text-3xl font-display font-bold uppercase tracking-tight">Choose a Shipping Container That Fits Your Site and Your Use</h2>
+            <p className="mb-4 leading-relaxed text-muted-foreground">Compare container length, condition, height and access before selecting a unit. A 10ft or 20ft container may suit a compact storage area, while 30ft and 40ft options provide more room for equipment, inventory or project materials. High Cube models offer additional interior height; modified units can add side access, roll-up doors, heating or other features.</p>
+            <p className="mb-6 leading-relaxed text-muted-foreground">The right choice also depends on the delivery route and placement area. Check gates, turning space, overhead obstructions, ground conditions and the direction the cargo doors should face. Current inventory is maintained by the Built Box team and confirmed as part of the quote process. Delivery charges are reviewed separately using the delivery address and site details.</p>
+            <div className="flex flex-wrap gap-4">
+              <Link href="/guides/choose-shipping-container-size" className="inline-flex items-center gap-2 font-bold text-primary hover:underline">Compare container sizes <ArrowRight className="h-4 w-4" /></Link>
+              <Link href="/guides/used-vs-one-trip-shipping-containers" className="inline-flex items-center gap-2 font-bold text-primary hover:underline">Used vs. one-trip guide <ArrowRight className="h-4 w-4" /></Link>
+              <Link href="/guides/shipping-container-delivery-site-preparation" className="inline-flex items-center gap-2 font-bold text-primary hover:underline">Prepare for delivery <ArrowRight className="h-4 w-4" /></Link>
+            </div>
+          </div>
+          <div className="mt-10 grid gap-6 border-t border-border pt-8 md:grid-cols-3">
+            <div><h3 className="mb-2 font-bold uppercase">What size do I need?</h3><p className="text-sm leading-relaxed text-muted-foreground">Measure the items, access aisles and available placement footprint. Compare the actual interior dimensions for each model.</p></div>
+            <div><h3 className="mb-2 font-bold uppercase">Used or one-trip?</h3><p className="text-sm leading-relaxed text-muted-foreground">Choose based on condition, appearance, intended use and budget. Ask for details and photos of the actual unit.</p></div>
+            <div><h3 className="mb-2 font-bold uppercase">How is delivery priced?</h3><p className="text-sm leading-relaxed text-muted-foreground">Delivery is quoted after the ZIP or postal code, full address, access route and placement requirements are reviewed.</p></div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="border-t border-border bg-background py-16">
         <div className="container mx-auto px-4 md:px-8 max-w-7xl text-center">
@@ -628,23 +650,22 @@ export default function Containers() {
                   <div className="flex items-start gap-3">
                     <ShieldCheck className="h-5 w-5 shrink-0 text-primary" />
                     <div>
-                      <p className="text-sm font-bold">Guaranteed watertight</p>
-                      <p className="text-xs text-muted-foreground mt-1">10-year structural warranty</p>
-                      <p className="text-xs text-muted-foreground">3-year watertight warranty</p>
+                      <p className="text-sm font-bold">Condition details</p>
+                      <p className="text-xs text-muted-foreground mt-1">Ask us to confirm the condition of the selected unit.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <ClipboardCheck className="h-5 w-5 shrink-0 text-primary" />
                     <div>
-                      <p className="text-sm font-bold">Inspected before delivery</p>
-                      <p className="text-xs text-muted-foreground mt-1">Floors, doors, hinges, seals, and structure checked</p>
+                      <p className="text-sm font-bold">Unit details confirmed</p>
+                      <p className="text-xs text-muted-foreground mt-1">Review available photos, specifications and condition notes.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Truck className="h-5 w-5 shrink-0 text-primary" />
                     <div>
-                      <p className="text-sm font-bold">Fast delivery</p>
-                      <p className="text-xs text-muted-foreground mt-1">Typically delivered to your specified location within 3–5 days</p>
+                      <p className="text-sm font-bold">Address-specific delivery quote</p>
+                      <p className="text-xs text-muted-foreground mt-1">Timing and placement are confirmed after access review.</p>
                     </div>
                   </div>
                 </div>
