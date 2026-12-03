@@ -23,7 +23,7 @@ const ROUTE_SEO: Record<string, { title: string; description: string; robots?: s
   },
   "/availability": {
     title: "Shipping Container Availability Near You | Built Box",
-    description: "Check shipping container inventory across our depot network, compare local stock, and request fast delivery from a location near your project.",
+    description: "Request current shipping container stock confirmation and an address-specific delivery estimate for your project.",
   },
   "/resources": {
     title: "Shipping Container Guides & Resources | Built Box",
