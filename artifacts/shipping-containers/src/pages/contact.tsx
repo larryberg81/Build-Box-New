@@ -360,7 +360,7 @@ export default function Contact() {
 
           <div className="bg-card p-8 border border-border shadow-lg">
             <form onSubmit={handleContactSubmit} className="space-y-6">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="firstName">First Name</Label>
                   <Input id="firstName" name="firstName" required className="bg-background" />
