@@ -14,6 +14,12 @@ export function Footer() {
             <p className="text-sm text-muted-foreground max-w-xs">
               Container sales, rentals, and custom modifications. Contact us to confirm current stock, pricing, and delivery options.
             </p>
+            <div className="mt-4 space-y-2 text-sm text-muted-foreground">
+              <p><a className="hover:text-primary" href="tel:8882664512">888-266-4512</a></p>
+              <p><a className="hover:text-primary" href="mailto:info@builtboxcontainer.com">info@builtboxcontainer.com</a></p>
+              <p>2820 W 500 S<br />Salt Lake City, UT 84104</p>
+              <p className="text-xs">Mon–Fri: 9 AM–5 PM<br />Sat: 9 AM–12 PM</p>
+            </div>
           </div>
           <div>
             <h3 className="font-display font-semibold mb-4 uppercase tracking-wider text-sm">Products</h3>
@@ -35,12 +41,6 @@ export function Footer() {
               <li><Link href="/shipping-delivery" className="text-sm text-muted-foreground hover:text-primary transition-colors">Shipping & Delivery</Link></li>
               <li><Link href="/refund-cancellation" className="text-sm text-muted-foreground hover:text-primary transition-colors">Refund & Cancellation</Link></li>
             </ul>
-            <div className="mt-4 space-y-2 text-sm text-muted-foreground">
-              <p><a className="hover:text-primary" href="tel:8882664512">888-266-4512</a></p>
-              <p><a className="hover:text-primary" href="mailto:info@builtboxcontainer.com">info@builtboxcontainer.com</a></p>
-              <p>2820 W 500 S<br />Salt Lake City, UT 84104</p>
-              <p className="text-xs">Mon–Fri: 9 AM–5 PM<br />Sat: 9 AM–12 PM</p>
-            </div>
           </div>
         </div>
         <div className="mt-12 border-t border-border pt-6 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
