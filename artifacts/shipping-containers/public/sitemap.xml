@@ -35,4 +35,14 @@
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url><loc>https://www.builtboxcontainer.com/privacy-policy</loc><changefreq>monthly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://www.builtboxcontainer.com/terms-and-conditions</loc><changefreq>monthly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://www.builtboxcontainer.com/shipping-delivery</loc><changefreq>monthly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://www.builtboxcontainer.com/refund-cancellation</loc><changefreq>monthly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://www.builtboxcontainer.com/guides/choose-shipping-container-size</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.builtboxcontainer.com/guides/used-vs-one-trip-shipping-containers</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.builtboxcontainer.com/guides/shipping-container-delivery-site-preparation</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.builtboxcontainer.com/guides/reefer-container-power-requirements</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.builtboxcontainer.com/guides/shipping-container-modification-planning</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.builtboxcontainer.com/guides/underslung-vs-clip-on-reefer-gensets</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
