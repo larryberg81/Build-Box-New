@@ -168,7 +168,7 @@ function InquiryWidget({
         alert("Submission failed — please try again or email us directly.");
       }
     } catch {
-      alert("Network error — please email us at info@builtboxcontainer.com");
+      alert("Network error — please try again later.");
     } finally {
       setLoading(false);
     }
