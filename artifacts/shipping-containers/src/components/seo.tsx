@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 
-const SITE_URL = "https://builtboxcontainer.com";
+const SITE_URL = "https://www.builtboxcontainer.com";
 const DEFAULT_IMAGE = `${SITE_URL}/images/hero.png`;
 
 const ROUTE_SEO: Record<string, { title: string; description: string; robots?: string }> = {

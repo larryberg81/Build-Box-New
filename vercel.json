@@ -8,5 +8,11 @@
     "api/**/*.mjs": {
       "includeFiles": "artifacts/api-server/dist/**"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
 }

@@ -310,6 +310,9 @@ export default function Quote() {
   const [selectedColor, setSelectedColor]         = useState<string>(initialColorId);
   const [selectedConfiguration, setSelectedConfiguration] = useState<string>(initialConfigurationId);
   const [mode, setMode]                           = useState<"purchase" | "rental">("purchase");
+  const [currentStep, setCurrentStep]             = useState<1 | 2 | 3 | 4 | 5>(1);
+  const [wantsModifications, setWantsModifications] = useState<boolean | null>(null);
+  const [wantsGenset, setWantsGenset] = useState<boolean | null>(null);
   const [selectedDuration, setSelectedDuration]   = useState<string>("3mo");
   const [selectedMods, setSelectedMods]           = useState<Set<string>>(new Set());
   const [selectedGenset, setSelectedGenset]       = useState<string>("gs-none");
@@ -464,6 +467,8 @@ export default function Quote() {
           {/* ── Left: Config ─────────────────────────────────────────────── */}
           <div className="lg:col-span-2 flex flex-col gap-10">
 
+            {currentStep === 1 && (
+              <>
             {/* Step 1: Container */}
             <div>
               <SectionHeader step={1} title="Select Your Container" subtitle="Choose the exact size and type you need." />
@@ -569,6 +574,11 @@ export default function Quote() {
               )}
             </div>
 
+              </>
+            )}
+
+            {currentStep === 2 && (
+              <>
             {/* Step 2: Purchase vs Rental */}
             <div>
               <SectionHeader step={2} title="Purchase or Rent" />
@@ -614,156 +624,133 @@ export default function Quote() {
               )}
             </div>
 
+              </>
+            )}
+
+            {currentStep === 2 && (
+              <>
+              </>
+            )}
+
+            {currentStep === 3 && (
+              <>
             {/* Step 3: Modifications */}
             <div>
-              <SectionHeader step={3} title="Add-On Modifications" subtitle="Optional upgrades — all fabricated in-house." />
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {MODIFICATIONS.map(mod => (
-                  <button
-                    key={mod.id}
-                    data-testid={`mod-${mod.id}`}
-                    onClick={() => toggleMod(mod.id)}
-                    className={`text-left p-4 border-2 transition-all flex items-start gap-3 ${
-                      selectedMods.has(mod.id)
-                        ? "border-primary bg-primary/5"
-                        : "border-border bg-card hover:border-muted-foreground"
-                    }`}
-                  >
-                    <div className={`mt-0.5 w-5 h-5 flex-shrink-0 border-2 flex items-center justify-center transition-all ${
-                      selectedMods.has(mod.id) ? "border-primary bg-primary" : "border-muted-foreground"
-                    }`}>
-                      {selectedMods.has(mod.id) && <Check className="h-3 w-3 text-primary-foreground" />}
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="font-bold text-sm uppercase tracking-wide">{mod.label}</span>
-                        <span className="text-primary font-bold text-sm flex-shrink-0">+{formatMoney(mod.price)}</span>
-                      </div>
-                      <div className="text-xs text-muted-foreground mt-0.5">{mod.desc}</div>
-                    </div>
-                  </button>
-                ))}
+              <SectionHeader step={3} title="Container Modifications" subtitle="Would you like any modifications made to this container?" />
+              <div className="grid grid-cols-2 gap-3">
+                <button type="button" data-testid="modifications-yes" aria-pressed={wantsModifications === true}
+                  onClick={() => setWantsModifications(true)}
+                  className={`p-5 border-2 text-center font-display font-bold uppercase tracking-wider transition-all ${wantsModifications === true ? "border-primary bg-primary/10" : "border-border bg-card hover:border-muted-foreground"}`}>Yes</button>
+                <button type="button" data-testid="modifications-no" aria-pressed={wantsModifications === false}
+                  onClick={() => { setWantsModifications(false); setSelectedMods(new Set()); }}
+                  className={`p-5 border-2 text-center font-display font-bold uppercase tracking-wider transition-all ${wantsModifications === false ? "border-primary bg-primary/10" : "border-border bg-card hover:border-muted-foreground"}`}>No</button>
               </div>
+              {wantsModifications === true && (
+                <div className="mt-6">
+                  <p className="text-sm font-bold uppercase tracking-wider mb-3">Choose the modifications you need</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {MODIFICATIONS.map(mod => (
+                      <button key={mod.id} type="button" data-testid={`mod-${mod.id}`} onClick={() => toggleMod(mod.id)}
+                        aria-pressed={selectedMods.has(mod.id)}
+                        className={`text-left p-4 border-2 transition-all flex items-start gap-3 ${selectedMods.has(mod.id) ? "border-primary bg-primary/5" : "border-border bg-card hover:border-muted-foreground"}`}>
+                        <div className={`mt-0.5 w-5 h-5 flex-shrink-0 border-2 flex items-center justify-center ${selectedMods.has(mod.id) ? "border-primary bg-primary" : "border-muted-foreground"}`}>
+                          {selectedMods.has(mod.id) && <Check className="h-3 w-3 text-primary-foreground" />}
+                        </div>
+                        <div className="flex-1">
+                          <div className="flex items-baseline justify-between gap-2">
+                            <span className="font-bold text-sm uppercase tracking-wide">{mod.label}</span>
+                            <span className="text-primary font-bold text-sm flex-shrink-0">+{formatMoney(mod.price)}</span>
+                          </div>
+                          <div className="text-xs text-muted-foreground mt-0.5">{mod.desc}</div>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
+              </>
+            )}
 
+            {currentStep === 4 && (
+              <>
             {/* Step 4: Genset */}
             <div>
-              <SectionHeader step={4} title="Undermount Genset" subtitle="Optional — add a pre-mounted generator set for off-grid or reefer operation." />
-              <div className="flex flex-col gap-2">
-                {GENSET_ADDONS.map(g => (
-                  <button
-                    key={g.id}
-                    data-testid={`genset-option-${g.id}`}
-                    onClick={() => setSelectedGenset(g.id)}
-                    className={`text-left px-4 py-4 border-2 transition-all flex items-center gap-4 ${
-                      selectedGenset === g.id
-                        ? "border-primary bg-primary/5"
-                        : "border-border bg-card hover:border-muted-foreground"
-                    }`}
-                  >
-                    <div className={`w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${
-                      selectedGenset === g.id ? "border-primary bg-primary" : "border-muted-foreground"
-                    }`}>
-                      {selectedGenset === g.id && <div className="w-1.5 h-1.5 rounded-full bg-primary-foreground" />}
-                    </div>
-                    <span className="font-bold text-sm uppercase tracking-wide flex-1">{g.label}</span>
-                    <span className="font-display font-bold flex-shrink-0 text-foreground">
-                      {g.price === 0 ? "—" : `+${formatMoney(g.price)}`}
-                    </span>
-                  </button>
-                ))}
+              <SectionHeader step={4} title="Undermount Genset" subtitle="Would you like a genset added to this container?" />
+              <div className="grid grid-cols-2 gap-3">
+                <button type="button" data-testid="genset-yes" aria-pressed={wantsGenset === true}
+                  onClick={() => setWantsGenset(true)}
+                  className={`p-5 border-2 text-center font-display font-bold uppercase tracking-wider transition-all ${wantsGenset === true ? "border-primary bg-primary/10" : "border-border bg-card hover:border-muted-foreground"}`}>Yes</button>
+                <button type="button" data-testid="genset-no" aria-pressed={wantsGenset === false}
+                  onClick={() => { setWantsGenset(false); setSelectedGenset("gs-none"); }}
+                  className={`p-5 border-2 text-center font-display font-bold uppercase tracking-wider transition-all ${wantsGenset === false ? "border-primary bg-primary/10" : "border-border bg-card hover:border-muted-foreground"}`}>No</button>
               </div>
-              <p className="text-xs text-muted-foreground mt-3">
-                <Link href="/gensets" className="text-primary underline underline-offset-2">Browse all 11 genset models</Link> — including hybrid ReeGen units.
-              </p>
-            </div>
-
-          </div>
-
-          {/* ── Right: Sticky Quote Request Panel ────────────────────────── */}
-          <div className="lg:sticky lg:top-24">
-            <div className="border-2 border-border bg-card overflow-hidden">
-              <div className="bg-primary px-6 py-4">
-                <p className="text-primary-foreground text-xs font-bold tracking-widest uppercase">{estimate.label}</p>
-              </div>
-
-              <div className="p-6">
-                <div className="mb-5 pb-5 border-b border-border">
-                  <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-1">Selected</p>
-                  <p className="font-display font-bold uppercase text-sm leading-tight">{container.label}</p>
-                  {colorLabel && (
-                    <p className="text-xs text-primary font-semibold uppercase tracking-wider mt-1">Color: {colorLabel}</p>
-                  )}
-                  {configurationLabel && (
-                    <p className="text-xs text-primary font-semibold uppercase tracking-wider mt-1">Configuration: {configurationLabel}</p>
-                  )}
-                  <div className="flex gap-2 mt-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider bg-primary/20 text-primary px-2 py-0.5">{container.size}</span>
-                    <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 ${CONDITION_COLORS[container.condition]}`}>{container.condition}</span>
+              {wantsGenset === true && (
+                <div className="mt-6">
+                  <p className="text-sm font-bold uppercase tracking-wider mb-3">Choose your genset</p>
+                  <div className="flex flex-col gap-2">
+                    {GENSET_ADDONS.filter(g => g.id !== "gs-none").map(g => (
+                      <button key={g.id} type="button" data-testid={`genset-option-${g.id}`} onClick={() => setSelectedGenset(g.id)}
+                        aria-pressed={selectedGenset === g.id}
+                        className={`text-left px-4 py-4 border-2 transition-all flex items-center gap-4 ${selectedGenset === g.id ? "border-primary bg-primary/5" : "border-border bg-card hover:border-muted-foreground"}`}>
+                        <div className={`w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${selectedGenset === g.id ? "border-primary bg-primary" : "border-muted-foreground"}`}>
+                          {selectedGenset === g.id && <div className="w-1.5 h-1.5 rounded-full bg-primary-foreground" />}
+                        </div>
+                        <span className="font-bold text-sm uppercase tracking-wide flex-1">{g.label}</span>
+                        <span className="font-display font-bold flex-shrink-0 text-foreground">+{formatMoney(g.price)}</span>
+                      </button>
+                    ))}
                   </div>
+                  <p className="text-xs text-muted-foreground mt-3">
+                    <Link href="/gensets" className="text-primary underline underline-offset-2">Browse all 11 genset models</Link> — including hybrid ReeGen units.
+                  </p>
                 </div>
+              )}
+            </div>
+              </>
+            )}
 
-                <div className="mb-2">
-                  <p className="text-5xl font-display font-bold text-foreground">{formatMoney(estimate.total)}</p>
-                  {estimate.monthly !== null && (
-                    <p className="text-muted-foreground text-sm mt-1">{formatMoney(estimate.monthly)}/mo × {estimate.months} mo + {formatMoney(estimate.delivery)} delivery</p>
-                  )}
-                </div>
-                <p className="text-xs text-primary font-semibold mb-6">Includes {formatMoney(estimate.delivery)} delivery fee · {currency}</p>
-
+            {currentStep < 5 && (
+              <div className="flex items-center justify-between gap-3 border-t border-border pt-6">
                 <button
                   type="button"
-                  data-testid="toggle-breakdown"
-                  onClick={() => setShowBreakdown(v => !v)}
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4 font-semibold uppercase tracking-wider"
+                  onClick={() => setCurrentStep((currentStep - 1) as 1 | 2 | 3 | 4)}
+                  disabled={currentStep === 1}
+                  className="h-11 px-5 border border-border text-sm font-bold uppercase tracking-wider hover:bg-card disabled:opacity-40 disabled:cursor-not-allowed"
                 >
-                  {showBreakdown ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-                  Price Breakdown
+                  Back
                 </button>
+                <button
+                  type="button"
+                  data-testid="quote-continue"
+                  onClick={() => {
+                    if (currentStep === 1) setCurrentStep(2);
+                    else if (currentStep === 2) setCurrentStep(3);
+                    else if (currentStep === 3) setCurrentStep(4);
+                    else setCurrentStep(5);
+                  }}
+                  disabled={(currentStep === 3 && wantsModifications === null) || (currentStep === 4 && (wantsGenset === null || (wantsGenset && selectedGenset === "gs-none")))}
+                  className="h-11 px-7 bg-primary text-primary-foreground text-sm font-bold uppercase tracking-wider hover:bg-primary/90 transition-colors"
+                >
+                  Continue
+                </button>
+              </div>
+            )}
 
-                {showBreakdown && (
-                  <div className="mb-6 border border-border divide-y divide-border text-sm">
-                    <div className="flex justify-between px-4 py-2.5">
-                      <span className="text-muted-foreground">{mode === "purchase" ? "Container" : "Monthly rent"}</span>
-                      <span className="font-bold">{formatMoney(estimate.base)}</span>
-                    </div>
-                    {[...selectedMods].map(id => {
-                      const mod = MODIFICATIONS.find(item => item.id === id)!;
-                      const displayPrice = mode === "rental" ? Math.round(mod.price * 0.08) : mod.price;
-                      return (
-                        <div key={id} className="flex justify-between px-4 py-2.5">
-                          <span className="text-muted-foreground">{mod.label}</span>
-                          <span className="font-bold text-primary">+{formatMoney(displayPrice)}</span>
-                        </div>
-                      );
-                    })}
-                    {estimate.genset > 0 && (
-                      <div className="flex justify-between px-4 py-2.5">
-                        <span className="text-muted-foreground flex items-center gap-1.5">
-                          <Zap className="h-3 w-3 text-primary" /> Genset
-                        </span>
-                        <span className="font-bold text-primary">+{formatMoney(estimate.genset)}</span>
-                      </div>
-                    )}
-                    {mode === "rental" && (
-                      <div className="flex justify-between px-4 py-2.5 bg-primary/5">
-                        <span className="text-muted-foreground">Monthly total</span>
-                        <span className="font-bold">{formatMoney(estimate.monthly!)}</span>
-                      </div>
-                    )}
-                    <div className="flex justify-between px-4 py-2.5">
-                      <span className="text-muted-foreground flex items-center gap-1.5">
-                        <Truck className="h-3 w-3" /> Delivery fee
-                      </span>
-                      <span className="font-bold">{formatMoney(estimate.delivery)}</span>
-                    </div>
-                    <div className="flex justify-between px-4 py-2.5 font-bold bg-card">
-                      <span>All-in total</span>
-                      <span>{formatMoney(estimate.total)}</span>
-                    </div>
+                {currentStep < 5 ? (
+                  <div className="border-t border-border pt-5 text-sm text-muted-foreground">
+                    Complete the selections on this screen, then click <strong className="text-foreground">Continue</strong> to move through your quote.
                   </div>
-                )}
-
+                ) : (
+                  <>
+                    <div className="w-full max-w-2xl mx-auto">
+                    <button
+                      type="button"
+                      onClick={() => setCurrentStep(4)
+                      className="mb-4 text-xs font-bold uppercase tracking-wider text-primary hover:underline"
+                    >
+                      ← Back to options
+                    </button>
                 {quoteSubmitted ? (
                   <div role="status" className="mt-6 border-t border-border pt-6 text-center">
                     <div className="w-12 h-12 bg-primary/20 flex items-center justify-center mx-auto mb-4">
@@ -976,6 +963,96 @@ export default function Quote() {
                     </div>
                   </form>
                 )}
+                    </div>
+                  </>
+                )}
+          </div>
+
+          {/* ── Right: Sticky Quote Request Panel ────────────────────────── */}
+          <div className="lg:sticky lg:top-24">
+            <div className="border-2 border-border bg-card overflow-hidden">
+              <div className="bg-primary px-6 py-4">
+                <p className="text-primary-foreground text-xs font-bold tracking-widest uppercase">{estimate.label}</p>
+              </div>
+
+              <div className="p-6">
+                <div className="mb-5 pb-5 border-b border-border">
+                  <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-1">Selected</p>
+                  <p className="font-display font-bold uppercase text-sm leading-tight">{container.label}</p>
+                  {colorLabel && (
+                    <p className="text-xs text-primary font-semibold uppercase tracking-wider mt-1">Color: {colorLabel}</p>
+                  )}
+                  {configurationLabel && (
+                    <p className="text-xs text-primary font-semibold uppercase tracking-wider mt-1">Configuration: {configurationLabel}</p>
+                  )}
+                  <div className="flex gap-2 mt-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-primary/20 text-primary px-2 py-0.5">{container.size}</span>
+                    <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 ${CONDITION_COLORS[container.condition]}`}>{container.condition}</span>
+                  </div>
+                </div>
+
+                <div className="mb-2">
+                  <p className="text-5xl font-display font-bold text-foreground">{formatMoney(estimate.total)}</p>
+                  {estimate.monthly !== null && (
+                    <p className="text-muted-foreground text-sm mt-1">{formatMoney(estimate.monthly)}/mo × {estimate.months} mo + {formatMoney(estimate.delivery)} delivery</p>
+                  )}
+                </div>
+                <p className="text-xs text-primary font-semibold mb-6">Includes {formatMoney(estimate.delivery)} delivery fee · {currency}</p>
+
+                <button
+                  type="button"
+                  data-testid="toggle-breakdown"
+                  onClick={() => setShowBreakdown(v => !v)}
+                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4 font-semibold uppercase tracking-wider"
+                >
+                  {showBreakdown ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                  Price Breakdown
+                </button>
+
+                {showBreakdown && (
+                  <div className="mb-6 border border-border divide-y divide-border text-sm">
+                    <div className="flex justify-between px-4 py-2.5">
+                      <span className="text-muted-foreground">{mode === "purchase" ? "Container" : "Monthly rent"}</span>
+                      <span className="font-bold">{formatMoney(estimate.base)}</span>
+                    </div>
+                    {[...selectedMods].map(id => {
+                      const mod = MODIFICATIONS.find(item => item.id === id)!;
+                      const displayPrice = mode === "rental" ? Math.round(mod.price * 0.08) : mod.price;
+                      return (
+                        <div key={id} className="flex justify-between px-4 py-2.5">
+                          <span className="text-muted-foreground">{mod.label}</span>
+                          <span className="font-bold text-primary">+{formatMoney(displayPrice)}</span>
+                        </div>
+                      );
+                    })}
+                    {estimate.genset > 0 && (
+                      <div className="flex justify-between px-4 py-2.5">
+                        <span className="text-muted-foreground flex items-center gap-1.5">
+                          <Zap className="h-3 w-3 text-primary" /> Genset
+                        </span>
+                        <span className="font-bold text-primary">+{formatMoney(estimate.genset)}</span>
+                      </div>
+                    )}
+                    {mode === "rental" && (
+                      <div className="flex justify-between px-4 py-2.5 bg-primary/5">
+                        <span className="text-muted-foreground">Monthly total</span>
+                        <span className="font-bold">{formatMoney(estimate.monthly!)}</span>
+                      </div>
+                    )}
+                    <div className="flex justify-between px-4 py-2.5">
+                      <span className="text-muted-foreground flex items-center gap-1.5">
+                        <Truck className="h-3 w-3" /> Delivery fee
+                      </span>
+                      <span className="font-bold">{formatMoney(estimate.delivery)}</span>
+                    </div>
+                    <div className="flex justify-between px-4 py-2.5 font-bold bg-card">
+                      <span>All-in total</span>
+                      <span>{formatMoney(estimate.total)}</span>
+                    </div>
+                  </div>
+                )}
+
+
               </div>
             </div>
           </div>
