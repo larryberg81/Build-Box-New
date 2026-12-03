@@ -310,6 +310,7 @@ export default function Quote() {
   const [selectedColor, setSelectedColor]         = useState<string>(initialColorId);
   const [selectedConfiguration, setSelectedConfiguration] = useState<string>(initialConfigurationId);
   const [mode, setMode]                           = useState<"purchase" | "rental">("purchase");
+  const [currentStep, setCurrentStep]             = useState<1 | 2 | 3>(1);
   const [selectedDuration, setSelectedDuration]   = useState<string>("3mo");
   const [selectedMods, setSelectedMods]           = useState<Set<string>>(new Set());
   const [selectedGenset, setSelectedGenset]       = useState<string>("gs-none");
@@ -464,6 +465,8 @@ export default function Quote() {
           {/* ── Left: Config ─────────────────────────────────────────────── */}
           <div className="lg:col-span-2 flex flex-col gap-10">
 
+            {currentStep === 1 && (
+              <>
             {/* Step 1: Container */}
             <div>
               <SectionHeader step={1} title="Select Your Container" subtitle="Choose the exact size and type you need." />
@@ -614,6 +617,11 @@ export default function Quote() {
               )}
             </div>
 
+              </>
+            )}
+
+            {currentStep === 2 && (
+              <>
             {/* Step 3: Modifications */}
             <div>
               <SectionHeader step={3} title="Add-On Modifications" subtitle="Optional upgrades — all fabricated in-house." />
@@ -678,6 +686,29 @@ export default function Quote() {
               </p>
             </div>
 
+            </>
+            )}
+
+            {currentStep < 3 && (
+              <div className="flex items-center justify-between gap-3 border-t border-border pt-6">
+                <button
+                  type="button"
+                  onClick={() => setCurrentStep(1)}
+                  disabled={currentStep === 1}
+                  className="h-11 px-5 border border-border text-sm font-bold uppercase tracking-wider hover:bg-card disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  Back
+                </button>
+                <button
+                  type="button"
+                  data-testid="quote-continue"
+                  onClick={() => setCurrentStep(currentStep === 1 ? 2 : 3)}
+                  className="h-11 px-7 bg-primary text-primary-foreground text-sm font-bold uppercase tracking-wider hover:bg-primary/90 transition-colors"
+                >
+                  Continue
+                </button>
+              </div>
+            )}
           </div>
 
           {/* ── Right: Sticky Quote Request Panel ────────────────────────── */}
@@ -764,6 +795,19 @@ export default function Quote() {
                   </div>
                 )}
 
+                {currentStep < 3 ? (
+                  <div className="border-t border-border pt-5 text-sm text-muted-foreground">
+                    Complete the selections on this screen, then click <strong className="text-foreground">Continue</strong> to move through your quote.
+                  </div>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setCurrentStep(2)}
+                      className="mb-4 text-xs font-bold uppercase tracking-wider text-primary hover:underline"
+                    >
+                      ← Back to options
+                    </button>
                 {quoteSubmitted ? (
                   <div role="status" className="mt-6 border-t border-border pt-6 text-center">
                     <div className="w-12 h-12 bg-primary/20 flex items-center justify-center mx-auto mb-4">
@@ -975,6 +1019,8 @@ export default function Quote() {
                       ))}
                     </div>
                   </form>
+                )}
+                  </>
                 )}
               </div>
             </div>
