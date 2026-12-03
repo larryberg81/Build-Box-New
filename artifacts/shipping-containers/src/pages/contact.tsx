@@ -251,7 +251,7 @@ export default function Contact() {
                 <OrderSummary p={params} />
 
                 <div className="space-y-2 text-xs text-muted-foreground">
-                  {["No commitment required", "Response within 24 hours", "Nationwide delivery available"].map(t => (
+                  {["No commitment required", "Stock confirmed before order", "Delivery terms confirmed for your address"].map(t => (
                     <div key={t} className="flex items-center gap-2">
                       <Check className="h-3 w-3 text-primary flex-shrink-0" /> {t}
                     </div>
