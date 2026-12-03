@@ -6,52 +6,52 @@ const DEFAULT_IMAGE = `${SITE_URL}/images/hero.png`;
 
 const ROUTE_SEO: Record<string, { title: string; description: string; robots?: string }> = {
   "/": {
-    title: "Shipping Containers for Sale & Rent | Built Box",
-    description: "Buy, rent, or modify new and used shipping containers, refrigerated containers, high cubes, and modular container solutions from Built Box.",
+    title: "Shipping Containers for Sale & Rent in the US | Built Box",
+    description: "Shop 10ft, 20ft and 40ft shipping containers for sale or rent. Explore used, one-trip, high-cube, reefer and modified units from Built Box Containers.",
   },
   "/containers": {
     title: "Shipping Containers for Sale & Rent | Built Box",
-    description: "Browse new, used, high-cube, refrigerated, side-door, heated, and capsule shipping containers. Request a delivery quote for your location.",
+    description: "Compare 10ft, 20ft, 30ft and 40ft shipping containers, including used, one-trip, high-cube, reefer and modified options. Request a delivery quote.",
   },
   "/gensets": {
     title: "Reefer Container Gensets for Sale | Built Box",
-    description: "Shop 15 kW underslung reefer container gensets from Carrier, Thermo King, Clip-On, and other trusted brands. Request a delivered quote today.",
+    description: "Explore underslung and clip-on reefer container gensets for refrigerated shipping containers. Ask Built Box about available models and pricing.",
   },
   "/projects": {
-    title: "Shipping Container Projects & Modifications | Built Box",
-    description: "Explore shipping container conversions for retail, construction, residential, storage, industrial, and cold-chain applications.",
+    title: "Shipping Container Modifications & Projects | Built Box",
+    description: "Explore modified shipping container ideas for storage, construction, retail, workspace and modular applications. Discuss your project with Built Box.",
   },
   "/availability": {
-    title: "Shipping Container Availability Near You | Built Box",
-    description: "Request current shipping container stock confirmation and an address-specific delivery estimate for your project.",
+    title: "Shipping Container Availability & Delivery Quotes | Built Box",
+    description: "Check current shipping container availability and request a delivery estimate based on your ZIP or postal code, address and site access.",
   },
   "/resources": {
-    title: "Shipping Container Guides & Resources | Built Box",
-    description: "Learn how to buy, rent, maintain, and modify shipping containers with practical guides covering reefers, gensets, storage, and modular builds.",
+    title: "Shipping Container Buying Guides & Resources | Built Box",
+    description: "Practical information about buying, renting, choosing, maintaining and modifying shipping containers, refrigerated containers and gensets.",
   },
   "/contact": {
     title: "Contact Built Box Containers | Sales & Rentals",
-    description: "Contact Built Box Containers for container sales, rentals, modifications, delivery questions, and custom project support.",
+    description: "Contact Built Box Containers about shipping container sales, rentals, reefer equipment, modifications, current availability and delivery quotes.",
   },
   "/privacy-policy": {
     title: "Privacy Policy | Built Box Containers",
-    description: "Read how Built Box Containers collects, uses, and protects information submitted through its website and quote forms.",
+    description: "Learn how Built Box Containers handles information submitted through its website, contact forms and quote requests.",
   },
   "/terms-and-conditions": {
     title: "Terms & Conditions | Built Box Containers",
-    description: "Review the website, quote, pricing, product, and order terms for Built Box Containers.",
+    description: "Review the terms that apply to use of the Built Box Containers website, product information, quotes and orders.",
   },
   "/shipping-delivery": {
     title: "Shipping & Delivery Policy | Built Box Containers",
-    description: "Learn how Built Box Containers confirms delivery charges, schedules, site access, and container placement.",
+    description: "Learn how Built Box confirms container delivery costs, scheduling, site access requirements and placement details.",
   },
   "/refund-cancellation": {
     title: "Refund & Cancellation Policy | Built Box Containers",
-    description: "Learn how to request an order cancellation, return, or refund from Built Box Containers.",
+    description: "Find out how to contact Built Box about an order cancellation, return or refund and where order-specific terms are provided.",
   },
   "/quote": {
-    title: "Shipping Container Quote Calculator | Built Box",
-    description: "Build a shipping container quote by selecting a model, color, configuration, delivery location, and optional modifications.",
+    title: "Shipping Container Quote Request | Built Box",
+    description: "Configure a shipping container purchase or rental and submit your details to request a formal quote from Built Box Containers.",
     robots: "noindex, follow",
   },
 };
@@ -74,10 +74,11 @@ export function Seo() {
 
   useEffect(() => {
     const path = location === "/" ? "/" : location.replace(/\/+$/, "");
+    const isPrivateRoute = /^\/(admin|sign-in|sign-up)(?:\/|$)/.test(path);
     const seo = ROUTE_SEO[path] ?? {
       title: "Built Box Containers | Shipping Container Solutions",
-      description: "Shipping container sales, rentals, modifications, reefer equipment, and delivery quote support from Built Box Containers.",
-      robots: "noindex, follow",
+      description: "Explore shipping container sales, rentals, modifications, refrigerated containers and genset options from Built Box Containers.",
+      robots: isPrivateRoute ? "noindex, nofollow" : "noindex, follow",
     };
     const canonicalUrl = `${SITE_URL}${path === "/" ? "" : path}`;
 
@@ -88,6 +89,8 @@ export function Seo() {
     setMeta('meta[property="og:description"]', "property", seo.description);
     setMeta('meta[property="og:url"]', "property", canonicalUrl);
     setMeta('meta[property="og:image"]', "property", DEFAULT_IMAGE);
+    setMeta('meta[property="og:type"]', "property", "website");
+    setMeta('meta[name="twitter:card"]', "name", "summary_large_image");
     setMeta('meta[name="twitter:title"]', "name", seo.title);
     setMeta('meta[name="twitter:description"]', "name", seo.description);
     setMeta('meta[name="twitter:image"]', "name", DEFAULT_IMAGE);
