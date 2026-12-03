@@ -178,7 +178,7 @@ function InquiryWidget({
     deliveryCity || deliveryState
       ? ` — delivery to ${[deliveryCity, deliveryState].filter(Boolean).join(", ")}${deliveryZip ? ` ${deliveryZip}` : ""}`
       : ""
-  }. My estimated total is ${formatMoney(totalPrice)} ${currency}. Please send me a formal quote.`;
+  }. My estimated subtotal is ${formatMoney(totalPrice)} ${currency}, excluding delivery. Please send me a formal quote.`;
 
   return (
     <>
@@ -441,7 +441,7 @@ export default function Quote() {
     if (mode === "purchase") {
       return { ...calculated, mods: calculated.modifications, gensetLabel: genset.label, label: "Estimated Purchase Price" };
     } else {
-      return { ...calculated, mods: calculated.modifications, gensetLabel: genset.label, label: "Estimated Rental Total" };
+      return { ...calculated, mods: calculated.modifications, gensetLabel: genset.label, label: "Estimated Rental Subtotal" };
     }
   }, [selectedContainer, mode, selectedDuration, selectedMods, selectedGenset]);
 
@@ -989,7 +989,7 @@ export default function Quote() {
                 <div className="mb-2">
                   <p className="text-5xl font-display font-bold text-foreground">{formatMoney(estimate.total)}</p>
                   {estimate.monthly !== null && (
-                    <p className="text-muted-foreground text-sm mt-1">{formatMoney(estimate.monthly)}/mo × {estimate.months} mo + {formatMoney(estimate.delivery)} delivery</p>
+                    <p className="text-muted-foreground text-sm mt-1">{formatMoney(estimate.monthly)}/mo × {estimate.months} mo; delivery quoted separately</p>
                   )}
                 </div>
                 <p className="text-xs text-amber-400 font-semibold mb-6">Delivery is not included. Final delivery pricing is confirmed after address review.</p>
