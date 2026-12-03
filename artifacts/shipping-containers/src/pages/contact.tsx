@@ -227,7 +227,7 @@ export default function Contact() {
                 {params.get("configuration") ? <> with <strong className="text-foreground">{params.get("configuration")}</strong></> : ""}.
               </p>
               <p className="text-muted-foreground text-sm mb-8">
-                A Built Box Containers specialist will reach out within 24 hours with your formal quote.
+                Our team will review your request and follow up with the formal quote details.
               </p>
               <a href="/" className="inline-flex h-12 items-center gap-2 bg-primary px-8 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-all uppercase tracking-wider">
                 Back to Home <ArrowRight className="h-4 w-4" />
@@ -244,7 +244,7 @@ export default function Contact() {
                     Confirm Your Quote
                   </h1>
                   <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
-                    Your selection is saved below. Just fill in your contact details and we'll send a formal quote to your inbox within 24 hours.
+                    Your selection is saved below. Just fill in your contact details and we'll send a formal quote details after reviewing your request.
                   </p>
                 </div>
 
