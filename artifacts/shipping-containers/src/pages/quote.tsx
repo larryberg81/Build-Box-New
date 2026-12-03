@@ -743,9 +743,10 @@ export default function Quote() {
                   </div>
                 ) : (
                   <>
+                    <div className="w-full max-w-2xl mx-auto">
                     <button
                       type="button"
-                      onClick={() => setCurrentStep(4)}
+                      onClick={() => setCurrentStep(4)
                       className="mb-4 text-xs font-bold uppercase tracking-wider text-primary hover:underline"
                     >
                       ← Back to options
@@ -962,6 +963,7 @@ export default function Quote() {
                     </div>
                   </form>
                 )}
+                    </div>
                   </>
                 )}
           </div>
