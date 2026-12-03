@@ -33,6 +33,22 @@ const ROUTE_SEO: Record<string, { title: string; description: string; robots?: s
     title: "Contact Built Box Containers | Sales & Rentals",
     description: "Contact Built Box Containers for container sales, rentals, modifications, delivery questions, and custom project support.",
   },
+  "/privacy-policy": {
+    title: "Privacy Policy | Built Box Containers",
+    description: "Read how Built Box Containers collects, uses, and protects information submitted through its website and quote forms.",
+  },
+  "/terms-and-conditions": {
+    title: "Terms & Conditions | Built Box Containers",
+    description: "Review the website, quote, pricing, product, and order terms for Built Box Containers.",
+  },
+  "/shipping-delivery": {
+    title: "Shipping & Delivery Policy | Built Box Containers",
+    description: "Learn how Built Box Containers confirms delivery charges, schedules, site access, and container placement.",
+  },
+  "/refund-cancellation": {
+    title: "Refund & Cancellation Policy | Built Box Containers",
+    description: "Learn how to request an order cancellation, return, or refund from Built Box Containers.",
+  },
   "/quote": {
     title: "Shipping Container Quote Calculator | Built Box",
     description: "Build a shipping container quote by selecting a model, color, configuration, delivery location, and optional modifications.",
