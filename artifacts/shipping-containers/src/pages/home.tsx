@@ -40,25 +40,11 @@ export default function Home() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/containers" className="inline-flex h-12 items-center justify-center bg-primary px-8 text-base font-bold text-primary-foreground hover:bg-primary/90 transition-all uppercase tracking-wider">
-              View Inventory
+              Browse Containers
             </Link>
             <Link href="/quote" className="inline-flex h-12 items-center justify-center border-2 border-border bg-background/50 backdrop-blur-sm px-8 text-base font-bold text-foreground hover:bg-secondary transition-all uppercase tracking-wider">
               Get a Quote
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Trust Banner */}
-      <section className="border-y border-border bg-card py-8">
-        <div className="container mx-auto px-4 md:px-8">
-          <p className="text-center text-sm font-semibold tracking-widest text-muted-foreground uppercase mb-6">Trusted by industry leaders</p>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-50 grayscale">
-            {/* Mock logos */}
-            <div className="font-display font-bold text-xl uppercase tracking-widest">Turner Const.</div>
-            <div className="font-display font-bold text-xl uppercase tracking-widest">Apex Dev</div>
-            <div className="font-display font-bold text-xl uppercase tracking-widest">BuildCo</div>
-            <div className="font-display font-bold text-xl uppercase tracking-widest">Struktur</div>
           </div>
         </div>
       </section>
@@ -155,7 +141,7 @@ export default function Home() {
                 Undermount Gensets
               </h2>
               <p className="text-muted-foreground text-lg mb-6">
-                Keep your reefer running anywhere. We stock and rent diesel and hybrid generator sets from the world's top brands — pre-mounted and tested before delivery.
+                Explore diesel and hybrid generator set options for reefer containers. Availability, compatibility, and fitment are confirmed for each order.
               </p>
               <div className="flex flex-wrap gap-2 mb-8">
                 {["Thermo King", "Carrier Transicold", "Genmark", "ReeGen"].map(b => (
