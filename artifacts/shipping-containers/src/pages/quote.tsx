@@ -29,8 +29,8 @@ const CONFIGURATION_OPTIONS: Record<string, { id: string; label: string }[]> =
       ]),
   );
 
-// Delivery fee: 10ft = $380, everything else = $580
-const DELIVERY_FEE = (sizeGroup: string) => sizeGroup === "10" ? 380 : 580;
+// Delivery is not priced until the full delivery address is reviewed.
+const DELIVERY_FEE = (_sizeGroup: string) => 0;
 
 const CONDITION_COLORS: Record<string, string> = {
   Used:     "bg-muted text-muted-foreground",
@@ -69,19 +69,16 @@ const RENTAL_DURATIONS = [
   { id: "12mo", label: "12 Months", months: 12, discount: 0.15 },
 ];
 
-// ── Delivery timeline ────────────────────────────────────────────────────────
-const DEPOT_STATES = new Set(["WA","CA","AZ","CO","TX","IL","GA","NY","FL"]);
-const NEAR_STATES  = new Set([
-  "OR","ID","NV","MT","UT","NM","KS","OK","MO","LA","MS","AL","TN","NC","SC",
-  "VA","MD","PA","NJ","CT","MA","RI","IN","OH","MI","WI","MN","IA","NE","SD","ND","KY","WV","DE",
-]);
-
+// ── Delivery timing is confirmed individually from the full address ──────────
 function getDelivery(state: string, market: "US" | "CA") {
-  if (!state)                     return { days: market === "CA" ? "7 – 14 business days" : "3 – 5 business days", label: `Select a ${market === "CA" ? "province" : "state"} to see your estimated window`, color: "text-muted-foreground" };
-  if (market === "CA")            return { days: "7 – 14 business days", label: "Cross-border delivery — final timing confirmed with your quote", color: "text-amber-400" };
-  if (DEPOT_STATES.has(state))    return { days: "72 hours (3 days)",   label: "Depot in your state — fastest delivery",       color: "text-emerald-400" };
-  if (NEAR_STATES.has(state))     return { days: "4 – 5 business days", label: "Regional delivery from nearest depot",          color: "text-amber-400"   };
-  return                                 { days: "5 business days",     label: "Long-haul delivery from nearest depot",         color: "text-muted-foreground" };
+  const locationLabel = market === "CA" ? "province and postal code" : "state and ZIP code";
+  return {
+    days: state ? "Confirmed with your quote" : "Address required",
+    label: state
+      ? `Delivery availability and timing will be confirmed using your ${locationLabel} and full street address.`
+      : `Select your ${locationLabel} to request a delivery estimate.`,
+    color: "text-amber-400",
+  };
 }
 
 const US_STATES: [string, string][] = [
@@ -152,7 +149,7 @@ function InquiryWidget({
         address: form.address,
         container: configuredContainerLabel,
         mode,
-        estimate: `${formatMoney(totalPrice)} ${currency} (incl. delivery)`,
+        estimate: `${formatMoney(totalPrice)} ${currency} (delivery quoted separately)`,
         country: market === "CA" ? "Canada" : "United States",
         delivery_city: deliveryCity.trim(),
         delivery_state: deliveryState || "Not specified",
@@ -921,9 +918,7 @@ export default function Quote() {
                           <p className="text-[10px] text-muted-foreground mt-1">
                             {selectedState ? delivery.label : `Select a ${market === "CA" ? "province" : "state"} to see your estimated delivery window`}
                           </p>
-                          <p className="text-[10px] text-muted-foreground mt-2">
-                            Delivery fee included: <span className="font-bold text-primary">{formatMoney(deliveryFee)} {currency}</span>
-                          </p>
+                          <p className="text-[10px] text-muted-foreground mt-2">Delivery is quoted separately after ZIP/postal code and address review.</p>
                         </div>
                       </div>
                       <p className="text-[10px] text-muted-foreground">Minimum lead time is 3 business days. Remote locations may require additional scheduling.</p>
@@ -997,7 +992,7 @@ export default function Quote() {
                     <p className="text-muted-foreground text-sm mt-1">{formatMoney(estimate.monthly)}/mo × {estimate.months} mo + {formatMoney(estimate.delivery)} delivery</p>
                   )}
                 </div>
-                <p className="text-xs text-primary font-semibold mb-6">Includes {formatMoney(estimate.delivery)} delivery fee · {currency}</p>
+                <p className="text-xs text-amber-400 font-semibold mb-6">Delivery is not included. Final delivery pricing is confirmed after address review.</p>
 
                 <button
                   type="button"
@@ -1043,10 +1038,10 @@ export default function Quote() {
                       <span className="text-muted-foreground flex items-center gap-1.5">
                         <Truck className="h-3 w-3" /> Delivery fee
                       </span>
-                      <span className="font-bold">{formatMoney(estimate.delivery)}</span>
+                      <span className="font-bold text-amber-400">Quoted separately</span>
                     </div>
                     <div className="flex justify-between px-4 py-2.5 font-bold bg-card">
-                      <span>All-in total</span>
+                      <span>Subtotal (delivery excluded)</span>
                       <span>{formatMoney(estimate.total)}</span>
                     </div>
                   </div>
