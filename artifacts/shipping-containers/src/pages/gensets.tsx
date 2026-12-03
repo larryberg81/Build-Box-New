@@ -366,7 +366,7 @@ export default function Gensets() {
               Reefer<br />Gensets
             </h1>
             <p className="text-muted-foreground text-lg max-w-xl mb-8">
-              15 kW / 18.75 kVA diesel generator sets that bolt directly under the chassis — keeping the full container interior clear while powering any reefer unit continuously.
+              Compare underslung reefer gensets by output, engine, fuel capacity, mounting arrangement and electrical compatibility. Confirm the exact reefer requirements before selecting a power unit.
             </p>
             <div className="flex flex-wrap gap-2">
               {BRANDS.slice(1).map(b => (

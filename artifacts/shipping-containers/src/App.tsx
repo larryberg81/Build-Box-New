@@ -16,6 +16,7 @@ import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsAndConditions from "@/pages/terms-and-conditions";
 import ShippingDelivery from "@/pages/shipping-delivery";
 import RefundCancellation from "@/pages/refund-cancellation";
+import Guides from "@/pages/guides";
 
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -46,6 +47,7 @@ function Router() {
           <Route path="/projects" component={Projects} />
           <Route path="/availability" component={Availability} />
           <Route path="/resources" component={Resources} />
+          <Route path="/guides/:slug" component={Guides} />
           <Route path="/gensets" component={Gensets} />
           <Route path="/privacy-policy" component={PrivacyPolicy} />
           <Route path="/terms-and-conditions" component={TermsAndConditions} />
