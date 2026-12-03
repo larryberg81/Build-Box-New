@@ -31,7 +31,12 @@ export function Footer() {
               <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-primary transition-colors">Contact & Quote Support</Link></li>
               <li><Link href="/availability" className="text-sm text-muted-foreground hover:text-primary transition-colors">Check Availability</Link></li>
             </ul>
-            <p className="mt-4 text-xs text-muted-foreground">Use the contact form for current business contact details.</p>
+            <div className="mt-4 space-y-2 text-sm text-muted-foreground">
+              <p><a className="hover:text-primary" href="tel:8882664512">888-266-4512</a></p>
+              <p><a className="hover:text-primary" href="mailto:info@builtboxcontainer.com">info@builtboxcontainer.com</a></p>
+              <p>2820 W 500 S<br />Salt Lake City, UT 84104</p>
+              <p className="text-xs">Mon–Fri: 9 AM–5 PM<br />Sat: 9 AM–12 PM</p>
+            </div>
           </div>
         </div>
         <div className="mt-12 border-t border-border pt-6 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
