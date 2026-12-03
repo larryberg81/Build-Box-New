@@ -197,7 +197,7 @@ function InquiryWidget({
         <div className="fixed bottom-20 left-4 md:left-6 z-50 w-80 max-w-[calc(100vw-2rem)] bg-card border border-border shadow-2xl overflow-hidden">
           <div className="bg-primary px-5 py-4">
             <p className="text-primary-foreground font-display font-bold uppercase tracking-tight text-base">Quick Inquiry</p>
-            <p className="text-primary-foreground/70 text-xs mt-0.5">We respond within 24 hours</p>
+            <p className="text-primary-foreground/70 text-xs mt-0.5">We'll review your request and follow up</p>
           </div>
 
           {submitted ? (
@@ -755,7 +755,7 @@ export default function Quote() {
                     </div>
                     <h2 className="font-display font-bold uppercase text-lg mb-2">Quote Request Sent</h2>
                     <p className="text-sm text-muted-foreground mb-5">
-                      A specialist will reach out within 24 hours with your formal quote.
+                      Our team will review your request and follow up with the formal quote details.
                     </p>
                     <button
                       type="button"
@@ -950,7 +950,7 @@ export default function Quote() {
                     </button>
 
                     <div className="pt-3 border-t border-border space-y-1.5">
-                      {["No commitment required", "Response within 24 hours", "Nationwide delivery available"].map(text => (
+                      {["No commitment required", "Stock confirmed before order", "Delivery terms confirmed for your address"].map(text => (
                         <div key={text} className="flex items-center gap-2 text-xs text-muted-foreground">
                           <Check className="h-3 w-3 text-primary flex-shrink-0" /> {text}
                         </div>
