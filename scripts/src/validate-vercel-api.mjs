@@ -67,11 +67,16 @@ assert.match(missingDelivery.body.error, /Delivery city and ZIP or postal code/)
 const badCountry = await invoke("GET", "/api/sales-notifications?country=GB");
 assert.equal(badCountry.status, 400);
 if (!process.env.DATABASE_URL) {
+  const reviews = await invoke("GET", "/api/customer-reviews");
+  assert.equal(reviews.status, 503);
   const noDatabase = await invoke("GET", "/api/sales-notifications?country=US");
   assert.equal(noDatabase.status, 503);
 }
 for (const [method, url, body] of [
   ["GET", "/api/admin/session"],
+  ["GET", "/api/admin/reviews"],
+  ["POST", "/api/admin/reviews", { quote: "Test fixture", attribution: "Test fixture", published: true, permissionConfirmed: true }],
+  ["PUT", "/api/admin/reviews/1", {}],
   ["GET", "/api/admin/sales"],
   ["POST", "/api/admin/sales", {}],
   ["PUT", "/api/admin/sales/1", {}],
