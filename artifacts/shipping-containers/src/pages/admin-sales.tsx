@@ -8,6 +8,7 @@ import {
   getGetSalesNotificationsQueryKey,
   type AdminSale, type SaleInput,
 } from "@workspace/api-client-react";
+import { AdminCustomerReviews } from "@/components/admin/customer-reviews";
 import { SaleForm } from "@/components/admin/sale-form";
 import { SaleList } from "@/components/admin/sale-list";
 import { describeError, errorStatus } from "@/components/admin/sale-utils";
@@ -159,6 +160,7 @@ export default function AdminSalesPage() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">Built Box Containers</p>
             <h1 className="text-2xl font-semibold">Sales administration</h1>
           </div>
+          {isAdmin && <a href="#admin-customer-reviews" className="text-sm font-semibold underline">Manage reviews</a>}
           {user && <span className="hidden text-xs opacity-70 sm:inline" data-testid="text-user">{user.primaryEmailAddress?.emailAddress}</span>}
           <button type="button" onClick={handleSignOut} disabled={signingOut} className="border border-background/30 px-3 py-1.5 text-sm font-semibold hover:bg-background/10 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-primary" data-testid="button-sign-out">
             {signingOut ? "Signing out..." : "Sign out"}
@@ -179,6 +181,7 @@ export default function AdminSalesPage() {
           )}
         </div>
         {body}
+        {isAdmin && <AdminCustomerReviews />}
       </main>
     </div>
   );
