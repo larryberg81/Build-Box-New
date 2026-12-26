@@ -179,7 +179,7 @@ export default function Home() {
           <p className="text-xl mb-10 max-w-2xl mx-auto opacity-90">
             Tell us about your project. Our container experts will help you find the right box and the right modifications.
           </p>
-          <Link href="/contact" className="inline-flex h-14 items-center justify-center bg-background px-10 text-lg font-bold text-primary hover:bg-background/90 transition-all uppercase tracking-wider shadow-xl">
+          <Link href="/quote" className="inline-flex h-14 items-center justify-center bg-background px-10 text-lg font-bold text-primary hover:bg-background/90 transition-all uppercase tracking-wider shadow-xl">
             Request a Quote
           </Link>
         </div>
