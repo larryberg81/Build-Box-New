@@ -453,7 +453,7 @@ export default function Quote() {
           <p className="text-primary text-sm font-bold tracking-widest uppercase mb-3">Instant Estimate</p>
           <h1 className="text-4xl md:text-6xl font-display font-bold uppercase tracking-tight mb-4">Quote Calculator</h1>
           <p className="text-muted-foreground text-lg max-w-2xl">
-            Pick your container, add-ons, and delivery location — get a real all-in price in seconds.
+            Choose your container and add-ons to see an estimate. Delivery is quoted separately after we review your address.
           </p>
         </div>
       </section>
