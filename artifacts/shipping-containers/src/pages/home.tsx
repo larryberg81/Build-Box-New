@@ -1,3 +1,5 @@
+import { useQuery } from "@tanstack/react-query";
+import { reviewsRequest, type PublicReview } from "@/lib/customer-reviews";
 import { Link } from "wouter";
 import { ArrowRight, Box, Shield, Zap, Wrench, BatteryCharging } from "lucide-react";
 import { CONTAINERS } from "@/data/containers";
@@ -14,13 +16,14 @@ export const HOME_FLEET_CATEGORIES = [
   product: CONTAINERS.find((container) => container.id === productId)!,
 }));
 
-type CustomerReview = { id: string; quote: string; attribution: string };
-
-// Add only genuine customer quotes cleared for publication, with approved attribution.
-const CUSTOMER_REVIEWS: readonly CustomerReview[] = [];
-
 export default function Home() {
   const { formatPriceLabel } = useMarket();
+  const reviews = useQuery({
+    queryKey: ["public-customer-reviews"],
+    queryFn: ({ signal }) => reviewsRequest<PublicReview[]>("/api/customer-reviews", { signal }),
+    retry: false,
+    staleTime: 60_000,
+  });
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
@@ -185,9 +188,9 @@ export default function Home() {
             Customer Reviews
           </h2>
 
-          {CUSTOMER_REVIEWS.length > 0 ? (
+          {reviews.data && reviews.data.length > 0 ? (
             <ul className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {CUSTOMER_REVIEWS.map(({ id, quote, attribution }) => (
+              {reviews.data.map(({ id, quote, attribution }) => (
                 <li key={id} className="min-w-0 border border-border bg-background p-6 break-words">
                   <figure>
                     <blockquote className="leading-relaxed text-foreground">
@@ -200,6 +203,10 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+          ) : reviews.isError ? (
+            <p className="mb-6 text-muted-foreground">Customer reviews are temporarily unavailable.</p>
+          ) : reviews.isPending ? (
+            <p role="status" className="mb-6 text-muted-foreground">Loading reviews…</p>
           ) : (
             <p className="mb-6 text-muted-foreground">No customer reviews are published yet.</p>
           )}
