@@ -18,3 +18,4 @@
 //   export type Post = typeof postsTable.$inferSelect;
 
 export * from "./sales.js";
+export * from "./customer-reviews.js";

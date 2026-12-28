@@ -1,3 +1,5 @@
+import { useQuery } from "@tanstack/react-query";
+import { reviewsRequest, type PublicReview } from "@/lib/customer-reviews";
 import { Link } from "wouter";
 import { ArrowRight, Box, Shield, Zap, Wrench, BatteryCharging } from "lucide-react";
 import { CONTAINERS } from "@/data/containers";
@@ -16,6 +18,12 @@ export const HOME_FLEET_CATEGORIES = [
 
 export default function Home() {
   const { formatPriceLabel } = useMarket();
+  const reviews = useQuery({
+    queryKey: ["public-customer-reviews"],
+    queryFn: ({ signal }) => reviewsRequest<PublicReview[]>("/api/customer-reviews", { signal }),
+    retry: false,
+    staleTime: 60_000,
+  });
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
@@ -168,6 +176,48 @@ export default function Home() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+
+      {/* Customer reviews */}
+      <section id="customer-reviews" aria-labelledby="customer-reviews-heading" className="border-y border-border bg-card py-16 md:py-20">
+        <div className="container mx-auto px-4 md:px-8">
+          <h2 id="customer-reviews-heading" className="mb-4 font-display text-3xl font-bold uppercase tracking-tight md:text-5xl">
+            Customer Reviews
+          </h2>
+
+          {reviews.data && reviews.data.length > 0 ? (
+            <ul className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {reviews.data.map(({ id, quote, attribution }) => (
+                <li key={id} className="min-w-0 border border-border bg-background p-6 break-words">
+                  <figure>
+                    <blockquote className="leading-relaxed text-foreground">
+                      <p>“{quote}”</p>
+                    </blockquote>
+                    <figcaption className="mt-4 text-sm font-bold text-muted-foreground">
+                      {attribution}
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          ) : reviews.isError ? (
+            <p className="mb-6 text-muted-foreground">Customer reviews are temporarily unavailable.</p>
+          ) : reviews.isPending ? (
+            <p role="status" className="mb-6 text-muted-foreground">Loading reviews…</p>
+          ) : (
+            <p className="mb-6 text-muted-foreground">No customer reviews are published yet.</p>
+          )}
+
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-xl text-muted-foreground">
+              Bought, rented, or modified a container with us? Tell us how it went.
+            </p>
+            <Link href="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 border-2 border-primary px-6 py-2 text-sm font-bold uppercase tracking-wider text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
+              Share Your Feedback <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
