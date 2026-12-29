@@ -11,8 +11,92 @@
   },
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
+      "source": "/containers",
+      "destination": "/seo-pages/containers.html"
+    },
+    {
+      "source": "/gensets",
+      "destination": "/seo-pages/gensets.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/seo-pages/projects.html"
+    },
+    {
+      "source": "/availability",
+      "destination": "/seo-pages/availability.html"
+    },
+    {
+      "source": "/resources",
+      "destination": "/seo-pages/resources.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/seo-pages/contact.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/seo-pages/privacy-policy.html"
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/seo-pages/terms-and-conditions.html"
+    },
+    {
+      "source": "/shipping-delivery",
+      "destination": "/seo-pages/shipping-delivery.html"
+    },
+    {
+      "source": "/refund-cancellation",
+      "destination": "/seo-pages/refund-cancellation.html"
+    },
+    {
+      "source": "/quote",
+      "destination": "/seo-pages/quote.html"
+    },
+    {
+      "source": "/guides/choose-shipping-container-size",
+      "destination": "/seo-pages/guide-choose-shipping-container-size.html"
+    },
+    {
+      "source": "/guides/used-vs-one-trip-shipping-containers",
+      "destination": "/seo-pages/guide-used-vs-one-trip-shipping-containers.html"
+    },
+    {
+      "source": "/guides/shipping-container-delivery-site-preparation",
+      "destination": "/seo-pages/guide-shipping-container-delivery-site-preparation.html"
+    },
+    {
+      "source": "/guides/reefer-container-power-requirements",
+      "destination": "/seo-pages/guide-reefer-container-power-requirements.html"
+    },
+    {
+      "source": "/guides/shipping-container-modification-planning",
+      "destination": "/seo-pages/guide-shipping-container-modification-planning.html"
+    },
+    {
+      "source": "/guides/underslung-vs-clip-on-reefer-gensets",
+      "destination": "/seo-pages/guide-underslung-vs-clip-on-reefer-gensets.html"
+    },
+    {
+      "source": "/admin/:rest*",
+      "destination": "/seo-pages/private.html"
+    },
+    {
+      "source": "/sign-in/:rest*",
+      "destination": "/seo-pages/private.html"
+    },
+    {
+      "source": "/sign-up/:rest*",
+      "destination": "/seo-pages/private.html"
+    },
+    {
+      "source": "/",
       "destination": "/index.html"
+    },
+    {
+      "source": "/((?!api/|seo-pages/).*)",
+      "destination": "/seo-pages/fallback.html"
     }
   ]
 }
