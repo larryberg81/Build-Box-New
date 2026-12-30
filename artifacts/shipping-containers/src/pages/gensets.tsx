@@ -351,7 +351,7 @@ export default function Gensets() {
       {/* ── Hero ──────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden border-b border-border">
         <div className="absolute inset-0">
-          <img
+          <img loading="lazy" decoding="async"
             src="/images/genset-installed.jpg"
             alt="Underslung genset installed under container trailer"
             className="w-full h-full object-cover object-center"
@@ -431,7 +431,7 @@ export default function Gensets() {
               >
                 {/* Product photo */}
                 <div className="bg-white relative overflow-hidden" style={{ aspectRatio: "4/3" }}>
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={BRAND_IMAGES[g.brand]}
                     alt={`${g.brand} ${g.model}`}
                     className="w-full h-full object-contain p-6 transition-transform duration-500 group-hover:scale-105"
@@ -516,7 +516,7 @@ export default function Gensets() {
               </div>
             </div>
             <div className="overflow-hidden border border-border">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/images/genset-installed.jpg"
                 alt="Underslung genset installed under container on trailer"
                 className="w-full object-cover"
@@ -644,7 +644,7 @@ export default function Gensets() {
           >
             {/* Image */}
             <div className="bg-white relative" style={{ aspectRatio: "16/9" }}>
-              <img
+              <img loading="lazy" decoding="async"
                 src={BRAND_IMAGES[selected.brand]}
                 alt={`${selected.brand} ${selected.model}`}
                 className="w-full h-full object-contain p-8"

@@ -161,6 +161,10 @@ export default function Guides() {
   return (
     <main className="min-h-screen bg-background pt-20">
       <article className="container mx-auto max-w-4xl px-4 py-12 md:py-16">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org", "@type": "FAQPage",
+          mainEntity: guide.faqs.map(faq => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),
+        }).replace(/</g, "\u003c") }} />
         <Link href="/resources" className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
           <ArrowLeft className="h-4 w-4" /> All buying guides
         </Link>

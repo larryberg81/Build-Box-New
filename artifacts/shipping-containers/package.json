@@ -10,7 +10,8 @@
     "test": "tsx --test src/**/*.test.ts",
     "test:published-site": "node --test scripts/check-published-site.test.mjs",
     "check:published-site": "node scripts/check-published-site.mjs",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prerender": "vite build --config vite.config.ts --ssr src/prerender.tsx --outDir .prerender && node .prerender/prerender.js dist"
   },
   "devDependencies": {
     "@clerk/react": "^6.18.9",
@@ -70,6 +71,7 @@
     "react-icons": "^5.4.0",
     "react-resizable-panels": "^2.1.7",
     "recharts": "^2.15.2",
+    "sharp": "0.34.5",
     "sonner": "^2.0.7",
     "tailwind-merge": "catalog:",
     "tailwindcss": "catalog:",
