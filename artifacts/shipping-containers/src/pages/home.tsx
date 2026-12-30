@@ -23,7 +23,7 @@ export default function Home() {
         <div className="absolute inset-0 z-0">
           <img 
             src="/images/hero.png" 
-            alt="Built Box Containers" 
+            alt="Shipping containers at a storage yard" fetchPriority="high" loading="eager" 
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-background/85" />
@@ -45,6 +45,7 @@ export default function Home() {
             <Link href="/quote" className="inline-flex h-12 items-center justify-center border-2 border-border bg-background/50 backdrop-blur-sm px-8 text-base font-bold text-foreground hover:bg-secondary transition-all uppercase tracking-wider">
               Get a Quote
             </Link>
+            <Link href="/ca" className="self-center text-sm underline">Canadian quotes</Link>
           </div>
         </div>
       </section>
@@ -99,7 +100,7 @@ export default function Home() {
                 data-testid={`home-container-${item.id}`}
               >
                 <div className="aspect-[4/3] bg-muted relative overflow-hidden">
-                  <img src={item.image} alt={item.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <img loading="lazy" decoding="async" src={item.image} alt={item.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-background/20 group-hover:bg-transparent transition-colors" />
                   {item.badge && (
                     <span className="absolute top-3 right-3 bg-background/90 border border-border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider">

@@ -135,7 +135,7 @@ export default function Projects() {
               >
                 {/* Image */}
                 <div className="aspect-[4/3] overflow-hidden relative bg-muted">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={project.image}
                     alt={project.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -234,7 +234,7 @@ export default function Projects() {
             </button>
 
             <div className="aspect-video w-full overflow-hidden">
-              <img
+              <img loading="lazy" decoding="async"
                 src={lightboxProject.image}
                 alt={lightboxProject.title}
                 className="w-full h-full object-cover"

@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm run typecheck:vercel-api && pnpm --filter @workspace/api-server run build && pnpm run validate:vercel-api && cd artifacts/shipping-containers && npm run build",
+  "buildCommand": "pnpm run typecheck:vercel-api && pnpm --filter @workspace/api-server run build && pnpm run validate:vercel-api && cd artifacts/shipping-containers && npm run build && npm run prerender",
   "outputDirectory": "artifacts/shipping-containers/dist",
   "functions": {
     "api/**/*.mjs": {
@@ -11,8 +11,24 @@
   },
   "rewrites": [
     {
+      "source": "/ca",
+      "destination": "/seo-pages/ca.html"
+    },
+    {
       "source": "/containers",
       "destination": "/seo-pages/containers.html"
+    },
+    {
+      "source": "/containers/20-ft",
+      "destination": "/seo-pages/containers-20-ft.html"
+    },
+    {
+      "source": "/containers/40-ft-high-cube",
+      "destination": "/seo-pages/containers-40-ft-high-cube.html"
+    },
+    {
+      "source": "/containers/reefer",
+      "destination": "/seo-pages/containers-reefer.html"
     },
     {
       "source": "/gensets",
@@ -93,10 +109,7 @@
     {
       "source": "/",
       "destination": "/index.html"
-    },
-    {
-      "source": "/((?!api/|seo-pages/).*)",
-      "destination": "/seo-pages/fallback.html"
     }
-  ]
+  ],
+  "trailingSlash": false
 }

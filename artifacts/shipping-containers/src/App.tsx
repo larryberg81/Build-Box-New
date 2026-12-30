@@ -5,7 +5,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
+import Canada from "@/pages/canada";
 import Containers from "@/pages/containers";
+import ContainerTypes from "@/pages/container-types";
 import Contact from "@/pages/contact";
 import Quote from "@/pages/quote";
 import Projects from "@/pages/projects";
@@ -41,7 +43,9 @@ function Router() {
           <Route path="/sign-in/*?" component={AdminRoute} />
           <Route path="/sign-up/*?" component={AdminRoute} />
           <Route path="/" component={Home} />
+          <Route path="/ca" component={Canada} />
           <Route path="/containers" component={Containers} />
+          <Route path="/containers/:type" component={ContainerTypes} />
           <Route path="/contact" component={Contact} />
           <Route path="/quote" component={Quote} />
           <Route path="/projects" component={Projects} />
@@ -62,12 +66,12 @@ function Router() {
   );
 }
 
-function App() {
+function App({ ssrPath }: { ssrPath?: string } = {}) {
   return (
     <QueryClientProvider client={queryClient}>
       <MarketProvider>
         <TooltipProvider>
-          <WouterRouter base={import.meta.env.BASE_URL?.replace(/\/$/, "") || ""}>
+          <WouterRouter ssrPath={ssrPath} base={import.meta.env.BASE_URL?.replace(/\/$/, "") || ""}>
             <Seo />
             <Router />
             <SalesNotification />

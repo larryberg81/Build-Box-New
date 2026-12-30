@@ -40,6 +40,7 @@ const MarketContext = createContext<MarketContextValue | null>(null);
 const FALLBACK_CAD_RATE = 1.38;
 
 function detectMarket(): Market {
+  if (typeof window === "undefined") return "US";
   const saved = localStorage.getItem("builtbox-market");
   if (saved === "US" || saved === "CA") return saved;
   const locales = navigator.languages?.length ? navigator.languages : [navigator.language];
