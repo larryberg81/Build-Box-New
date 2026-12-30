@@ -132,7 +132,7 @@ function InquiryWidget({
   const [form, setForm] = useState({ name: "", email: "", phone: "", address: "", message: "" });
   const configuredContainerLabel = colorLabel ? `${containerLabel} — ${colorLabel}` : containerLabel;
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!deliveryCity.trim() || !deliveryZip.trim()) {
       setDeliveryError("Enter a delivery city and ZIP or postal code in Delivery Location before sending.");
@@ -142,6 +142,7 @@ function InquiryWidget({
     setLoading(true);
     try {
       const body = {
+        website_url: String(new FormData(e.currentTarget).get("website_url") ?? ""),
         subject: `Built Box Containers — Quote Inquiry: ${configuredContainerLabel}`,
         name: form.name,
         email: form.email,
@@ -215,6 +216,7 @@ function InquiryWidget({
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="p-5 space-y-3">
+              <input name="website_url" type="text" autoComplete="off" tabIndex={-1} hidden aria-hidden="true" />
               {/* Pre-filled context */}
               <div className="bg-background/60 border border-border p-3 text-xs text-muted-foreground space-y-1">
                 <p><span className="font-bold text-foreground">Container:</span> {containerLabel}</p>
@@ -357,6 +359,7 @@ export default function Quote() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          website_url: field("website_url"),
           subject: `Built Box Containers — Formal Quote Request: ${container.label}`,
           name: field("name"),
           email: field("email"),
@@ -770,6 +773,7 @@ export default function Quote() {
                   </div>
                 ) : (
                   <form data-testid="formal-quote-form" onSubmit={handleFormalQuoteSubmit} className="space-y-4">
+              <input name="website_url" type="text" autoComplete="off" tabIndex={-1} hidden aria-hidden="true" />
                     <div className="border-t border-border pt-5 space-y-3">
                       <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Your Details</p>
 
