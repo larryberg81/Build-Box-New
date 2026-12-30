@@ -136,6 +136,7 @@ export default function Contact() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          website_url: String(data.website_url ?? ""),
           subject:        `Built Box Containers — Formal Quote Request: ${params.get("container")}`,
           name:           data.name,
           email:          data.email,
@@ -186,6 +187,7 @@ export default function Contact() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          website_url: String(data.website_url ?? ""),
           subject:  `Built Box Containers — Contact Form: ${interest || "General Inquiry"}`,
           name:     `${data.firstName} ${data.lastName}`,
           email:    data.email,
@@ -263,6 +265,7 @@ export default function Contact() {
               <div className="bg-card border border-border p-8">
                 <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-5">Your Details</p>
                 <form onSubmit={handleQuoteSubmit} className="space-y-4">
+              <input name="website_url" type="text" autoComplete="off" tabIndex={-1} hidden aria-hidden="true" />
                   <div className="space-y-1.5">
                     <Label htmlFor="name">Full Name</Label>
                     <Input id="name" name="name" required placeholder="Jane Smith" className="bg-background" />
@@ -360,6 +363,7 @@ export default function Contact() {
 
           <div className="bg-card p-8 border border-border shadow-lg">
             <form onSubmit={handleContactSubmit} className="space-y-6">
+              <input name="website_url" type="text" autoComplete="off" tabIndex={-1} hidden aria-hidden="true" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="firstName">First Name</Label>
