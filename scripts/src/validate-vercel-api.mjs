@@ -5,7 +5,7 @@ import app from "../../api/[...path].mjs";
 
 // Exercise the actual deployed entry in memory, without opening a port or
 // sending email. Invalid submissions return before SMTP is consulted.
-async function invoke(method, url, body) {
+async function invoke(method, url, body, headers = {}) {
   const chunks = [];
   const socket = new Duplex({
     read() {},
@@ -26,6 +26,7 @@ async function invoke(method, url, body) {
     "content-type": "application/json",
     "content-length": String(Buffer.byteLength(payload)),
   };
+  Object.assign(request.headers, headers);
   const response = new ServerResponse(request);
   response.assignSocket(socket);
   let timer;
@@ -42,6 +43,7 @@ async function invoke(method, url, body) {
     const raw = Buffer.concat(chunks).toString("utf8");
     return {
       status: response.statusCode,
+      headers: response.getHeaders(),
       body: JSON.parse(raw.slice(raw.indexOf("\r\n\r\n") + 4)),
     };
   } finally {
@@ -81,3 +83,16 @@ for (const [method, url, body] of [
   assert.ok([401, 503].includes(result.status), `${method} ${url} must deny anonymous access`);
 }
 console.log("Vercel API entry verified: health, contact validation and sales isolation passed; no email sent.");
+
+const untrustedOrigin = await invoke("POST", "/api/contact", {}, { origin: "https://untrusted.example" });
+assert.equal(untrustedOrigin.status, 403);
+assert.equal(untrustedOrigin.headers["access-control-allow-origin"], undefined);
+for (let attempt = 0; attempt < 4; attempt++) {
+  const bot = await invoke("POST", "/api/contact", { website_url: "filled by a bot" }, { origin: "https://www.builtboxcontainer.com" });
+  assert.deepEqual(bot.body, { success: true });
+  assert.equal(bot.headers["access-control-allow-origin"], "https://www.builtboxcontainer.com");
+}
+const throttled = await invoke("POST", "/api/contact", {});
+assert.equal(throttled.status, 429);
+assert.ok(Number(throttled.headers["retry-after"]) > 0);
+console.log("Contact security checks passed: same-origin CORS, blocked cross-origin POST, honeypot and throttling. No email sent.");
