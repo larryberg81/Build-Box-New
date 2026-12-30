@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
+import { optimizedImages } from "./scripts/optimized-images";
 import { writeRouteSeoPages } from "./scripts/write-route-seo-pages";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 
@@ -19,7 +20,8 @@ export default defineConfig({
   base: basePath,
   plugins: [
     react(),
-    ...(isVercelBuild ? [{ name: "route-seo-pages", closeBundle() { writeRouteSeoPages(path.resolve(import.meta.dirname, "dist")); } }] : []),
+    ...(isVercelBuild ? [optimizedImages(import.meta.dirname, path.resolve(import.meta.dirname, "dist"))] : []),
+    ...(isVercelBuild ? [{ name: "route-seo-pages", apply: (_, { isSsrBuild }) => !isSsrBuild, closeBundle() { writeRouteSeoPages(path.resolve(import.meta.dirname, "dist")); } }] : []),
     tailwindcss({ optimize: false }),
     runtimeErrorOverlay(),
     ...(process.env.NODE_ENV !== "production" &&

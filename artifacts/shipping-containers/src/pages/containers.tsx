@@ -9,6 +9,7 @@ import {
   type ContainerConfiguration,
 } from "@/data/containers";
 import { useMarket } from "@/contexts/market";
+import { containerTypeLinks } from "@/pages/container-types";
 
 const CATEGORIES = ["All", "10 ft", "20 ft", "30 ft", "40 ft", "Capsule"];
 const CONDITIONS = ["All", "Used", "One-Trip"];
@@ -156,7 +157,7 @@ function ComparisonView({
                       >
                         <X className="h-4 w-4" />
                       </button>
-                      <img src={container.image} alt="" className="mb-3 aspect-[16/9] w-full object-cover" />
+                      <img src={container.image} alt={container.name} loading="lazy" decoding="async" className="mb-3 aspect-[16/9] w-full object-cover" />
                       <p className="pr-8 text-base font-display font-bold uppercase leading-tight">{container.name}</p>
                       <button
                         type="button"
@@ -240,6 +241,9 @@ export default function Containers() {
         <div className="container mx-auto px-4 md:px-8 max-w-7xl">
           <p className="text-primary text-sm font-bold tracking-widest uppercase mb-3">Full Fleet</p>
           <h1 className="text-4xl md:text-6xl font-display font-bold uppercase tracking-tight mb-4">Shipping Containers for Sale &amp; Rent</h1>
+          <nav aria-label="Browse by container type" className="my-4 flex flex-wrap gap-4">
+            {containerTypeLinks.map(item => <Link key={item.path} href={item.path} className="text-primary underline">{item.label}</Link>)}
+          </nav>
           <p className="text-muted-foreground text-lg max-w-2xl">
              Used, one-trip, heated, modified, and refrigerated units from 10ft to 40ft — all available to buy or rent.
           </p>
@@ -314,7 +318,7 @@ export default function Containers() {
               >
                 {/* Image */}
                 <div className="aspect-[16/10] relative overflow-hidden bg-muted">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={container.image}
                     alt={container.name}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -529,7 +533,7 @@ export default function Containers() {
             onClick={e => e.stopPropagation()}
           >
             <div className="aspect-video overflow-hidden">
-              <img
+              <img loading="lazy" decoding="async"
                 src={selectedConfiguration?.image ?? selectedColor?.image ?? selectedContainer.image}
                 alt={`${selectedContainer.name}${selectedConfiguration ? ` — ${selectedConfiguration.name}` : selectedColor ? ` in ${selectedColor.name}` : ""}`}
                 className="w-full h-full object-cover"
@@ -538,7 +542,7 @@ export default function Containers() {
             {(selectedConfiguration?.gallery ?? selectedColor?.gallery ?? selectedContainer.gallery ?? []).length > 1 && (
               <div className="grid grid-cols-2 gap-2 border-b border-border bg-muted p-2">
                 {(selectedConfiguration?.gallery ?? selectedColor?.gallery ?? selectedContainer.gallery ?? [selectedContainer.image]).map((image, index) => (
-                  <img
+                  <img loading="lazy" decoding="async"
                     key={image}
                     src={image}
                     alt={`${selectedContainer.name}${selectedConfiguration ? ` — ${selectedConfiguration.name}` : selectedColor ? ` in ${selectedColor.name}` : ""} view ${index + 1}`}

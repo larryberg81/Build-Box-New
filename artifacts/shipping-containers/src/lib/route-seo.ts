@@ -3,7 +3,11 @@ const DEFAULT_IMAGE = `${SITE_URL}/images/hero.png`;
 
 export const ROUTE_SEO: Record<string, { title: string; description: string; robots?: string }> = {
   "/": { title: "Shipping Containers for Sale & Rent | Built Box", description: "Shop 10ft, 20ft, 30ft and 40ft shipping containers for sale or rent. Compare used, one-trip, high-cube and modified options from Built Box Containers." },
-  "/containers": { title: "Shipping Containers for Sale: 10ft, 20ft, 30ft & 40ft | Built Box", description: "Compare 10ft, 20ft, 30ft and 40ft shipping containers for sale or rent. Browse used, one-trip, high-cube, heated, side-door and modified options." },
+  "/ca": { title: "Shipping Containers for Canada | CAD Quotes | Built Box", description: "Request a CAD shipping container quote. Provide a Canadian postal code so Built Box can confirm pricing, stock and delivery feasibility." },
+  "/containers": { title: "New & Used Shipping Containers | Prices & Sizes | Built Box", description: "Compare 10ft, 20ft, 30ft and 40ft shipping containers for sale or rent. Browse used, one-trip, high-cube, heated, side-door and modified options." },
+  "/containers/20-ft": { title: "20 ft Shipping Containers | Built Box", description: "Browse 20 ft standard, high cube, modified and refrigerated container options." },
+  "/containers/40-ft-high-cube": { title: "40 ft High-Cube Shipping Containers | Built Box", description: "Compare 40 ft high-cube containers if your equipment or conversion needs extra interior height." },
+  "/containers/reefer": { title: "Refrigerated Shipping Containers & Reefers | Built Box", description: "Explore refrigerated shipping containers and ask about temperature, electrical power and delivery requirements." },
   "/gensets": { title: "Reefer Container Gensets for Sale | Underslung Power | Built Box", description: "Compare underslung reefer container gensets by brand, model, output, engine, fuel capacity and compatibility. Request current pricing and availability." },
   "/projects": { title: "Shipping Container Modifications & Project Ideas | Built Box", description: "Explore shipping container modification ideas for storage, jobsite offices, retail, workshops and refrigerated applications. Discuss your project requirements." },
   "/availability": { title: "Shipping Container Availability & Delivery Quotes | Built Box", description: "Request current shipping container stock confirmation and an address-specific delivery estimate. Share your ZIP or postal code and site access details." },
