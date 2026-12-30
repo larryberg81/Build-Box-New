@@ -1,7 +1,28 @@
 import { Router } from "express";
 import nodemailer from "nodemailer";
 
+import { isAllowedOrigin } from "../lib/allowed-origins.js";
+
 const router = Router();
+const WINDOW_MS = 15 * 60_000;
+const MAX_REQUESTS = 6;
+const MAX_BUCKETS = 2_000;
+// Per-instance backstop; use an edge or shared quota if traffic spans instances.
+const attempts = new Map<string, { count: number; until: number }>();
+
+function rateLimit(ip: string, now = Date.now()) {
+  let bucket = attempts.get(ip);
+  if (!bucket || bucket.until <= now) {
+    if (attempts.size >= MAX_BUCKETS) {
+      for (const [key, value] of attempts) if (value.until <= now) attempts.delete(key);
+      if (attempts.size >= MAX_BUCKETS) return Math.ceil(WINDOW_MS / 1000);
+    }
+    bucket = { count: 0, until: now + WINDOW_MS };
+    attempts.set(ip, bucket);
+  }
+  bucket.count++;
+  return bucket.count <= MAX_REQUESTS ? 0 : Math.ceil((bucket.until - now) / 1000);
+}
 
 const FIELD_LIMITS: Record<string, number> = {
   name: 200,
@@ -34,29 +55,46 @@ function validateSubmission(body: unknown): Record<string, string> | null {
   const entries = Object.entries(body);
   if (entries.length > MAX_FIELD_COUNT) return null;
 
-  const values: Record<string, string> = {};
+  const values: Record<string, string> = Object.create(null);
   for (const [key, value] of entries) {
-    if (!key || key.length > 80 || typeof value !== "string") return null;
+    if (!/^[a-z_][a-z0-9_]{0,79}$/i.test(key) || typeof value !== "string") return null;
+    if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value)) return null;
 
-    const maxLength = FIELD_LIMITS[key] ?? MAX_EXTRA_FIELD_LENGTH;
+    const maxLength = Object.hasOwn(FIELD_LIMITS, key) ? FIELD_LIMITS[key]! : MAX_EXTRA_FIELD_LENGTH;
     if (value.length > maxLength) return null;
     values[key] = value.trim();
   }
 
   if (!values.name || !values.email || !EMAIL_PATTERN.test(values.email)) return null;
-  if (values.subject && /[\r\n]/.test(values.subject)) return null;
+  if (/[\r\n]/.test(values.subject ?? values.name)) return null;
 
   return values;
 }
 
 router.post("/contact", async (req, res) => {
+  const origin = req.get("origin");
+  if (origin && !isAllowedOrigin(origin)) {
+    res.status(403).json({ success: false, error: "This site is not allowed to submit the form." });
+    return;
+  }
+  const clientIp = (process.env.VERCEL === "1" ? req.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() : undefined)
+    || req.socket.remoteAddress || "unknown";
+  const retry = rateLimit(clientIp);
+  if (retry) {
+    res.set("Retry-After", String(retry)).status(429).json({ success: false, error: "Too many inquiries. Please try again later." });
+    return;
+  }
+  if (typeof req.body?.website_url === "string" && req.body.website_url.trim()) {
+    res.json({ success: true });
+    return;
+  }
   const submission = validateSubmission(req.body);
   if (!submission) {
     res.status(400).json({ success: false, error: "Please provide a valid name and email with fields within the accepted length limits" });
     return;
   }
 
-  const { name, email, phone, interest, message, subject, ...rest } = submission;
+  const { name, email, phone, interest, message, subject, website_url: _honeypot, ...rest } = submission;
 
   if (submission.container) {
     const deliveryCity = submission.delivery_city;
@@ -116,7 +154,7 @@ router.post("/contact", async (req, res) => {
       from: `"Built Box Containers" <${smtpUser}>`,
       to: contactEmail,
       replyTo: email,
-      subject: subject ?? `New Inquiry from ${name ?? email}`,
+      subject: subject || `New Inquiry from ${name.replace(/[\r\n]+/g, " ")}`,
       html,
     });
     res.json({ success: true });
